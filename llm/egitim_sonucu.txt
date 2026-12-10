@@ -1,0 +1,21 @@
+toplam parametre: 98.4M, egitilen: 28.4M
+egitimden once dogruluk: 0.23
+adim 20/375  kayip 0.2487  (41 sn)
+adim 40/375  kayip 0.2525  (83 sn)
+adim 60/375  kayip 0.2716  (122 sn)
+adim 80/375  kayip 0.2448  (159 sn)
+adim 100/375  kayip 0.1267  (197 sn)
+adim 120/375  kayip 0.1567  (240 sn)
+adim 140/375  kayip 0.0291  (281 sn)
+adim 160/375  kayip 0.1453  (322 sn)
+adim 180/375  kayip 0.0703  (364 sn)
+adim 200/375  kayip 0.0536  (402 sn)
+adim 220/375  kayip 0.0422  (439 sn)
+adim 240/375  kayip 0.0402  (477 sn)
+adim 260/375  kayip 0.0318  (516 sn)
+adim 280/375  kayip 0.0544  (554 sn)
+adim 300/375  kayip 0.0461  (594 sn)
+adim 320/375  kayip 0.0369  (631 sn)
+adim 340/375  kayip 0.0787  (669 sn)
+adim 360/375  kayip 0.0678  (710 sn)
+egitimden sonra dogruluk: 1.00
