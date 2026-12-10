@@ -1,33 +1,18 @@
-# Copyright 1996-2023 Cyberbotics Ltd.
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""MAVI guresci (opponent) - sadece kendi bilgisayarindaki deneme maclari icin.
 
-"""Minimalist controller example for the Robot Wrestling Tournament.
-   Demonstrates how to play a simple motion file."""
+Asil kod controllers/utils/guresci.py dosyasinda; iki robot ayni kodu kullanir,
+sadece asagidaki ayarlar farklidir.
+"""
 
-from controller import Robot, Motion
+import sys
+sys.path.append('..')
+from utils.guresci import Guresci  # noqa: E402
 
+# ======================= AYARLAR =======================
+LLM_KULLAN = True             # True: taktikleri egitilmis BabyLM secer | False: sadece kurallar
+TARZ = 'kacak'                # 'saldirgan': ustune gider | 'kacak': yandan dolanir, yakinda yana kacar
+RAKIP_DEF = 'WRESTLER_RED'    # rakibin sahne agacindaki DEF adi (KONUM modu)
+RAKIP_RENGI = 'kirmizi'       # rakibin rengi (KAMERA modu)
+# =======================================================
 
-class Wrestler (Robot):
-    def run(self):
-        motion = Motion('../motions/HandWave.motion')  # look into this text file, it's easy to understand
-        motion.setLoop(True)
-        motion.play()
-        time_step = int(self.getBasicTimeStep())  # retrieves the WorldInfo.basicTimeTime (ms) from the world file
-        while self.step(time_step) != -1:  # runs the hand wave motion in a loop until Webots quits
-            pass
-
-
-# create the Robot instance and run main loop
-wrestler = Wrestler()
-wrestler.run()
+Guresci(RAKIP_DEF, RAKIP_RENGI, TARZ, LLM_KULLAN).run()
