@@ -1,8 +1,8 @@
 {
   "name": "Rabia Betül Polat",
-  "description": "Description of my robot controller program.",
-  "team": ["Name of Team Member 1", "Name of Team Member 2", "etc."],
+  "description": "LLM (BabyLM) tabanli taktik secimi ve yuruyus kontrolcusuyle gureşen NAO robotu",
+  "team": ["Rabia Betül Polat"],
   "organization": "Ankara University",
-  "country": "Türkiye",
+  "country": "TR",
   "programming": "Python"
 }
