@@ -1,7 +1,7 @@
 {
   "name": "Rabia Betül Polat",
   "description": "LLM (BabyLM) tabanli taktik secimi ve yuruyus kontrolcusuyle gureşen NAO robotu",
-  "team": ["Rabia Betül Polat"],
+  "team": ["Rabia Betül Polat", "İsmihan Turkemnoglu"],
   "organization": "Ankara University",
   "country": "TR",
   "programming": "Python"
