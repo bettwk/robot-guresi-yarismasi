@@ -1,7 +1,13 @@
 """MAVI guresci (opponent) - sadece kendi bilgisayarindaki deneme maclari icin.
 
-Asil kod controllers/utils/guresci.py dosyasinda; iki robot ayni kodu kullanir,
-sadece asagidaki ayarlar farklidir.
+Robotun beyni bir LLM'dir: BabyLM (GPT-2 mimarisi, ~98M parametre) gures taktikleri uzerine
+ince ayar yapilarak egitildi (llm/ klasoru). Her 0.5 sn'de robotun durumu Ingilizce bir cumleye
+cevrilir, LLM 7 taktikten birini secer (charge, flank left/right, push, dodge left/right, go center),
+yuruyus kontrolcusu (GaitManager) bu taktigi adim adim uygular.
+  - LLM kodu       : controllers/utils/llm_beyin.py
+  - Robot kodu     : controllers/utils/guresci.py (iki robot ayni kodu kullanir)
+  - Egitilmis model: models/babylm-gures (yoksa GitHub Releases'ten otomatik indirilir)
+Asagidaki ayarlar iki robot arasinda farkli olan tek kisimdir.
 """
 
 import sys

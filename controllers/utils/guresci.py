@@ -22,7 +22,7 @@ from controller import Supervisor
 
 from .motion_library import MotionLibrary
 from .taktik_kurallari import kural_taktigi, YAKIN
-from .llm_beyin import durum_metni, ring_bolgesi, model_uyumlu_mu
+from .llm_beyin import durum_metni, ring_bolgesi, model_uyumlu_mu, modeli_hazirla
 
 try:
     from .gait_manager import GaitManager
@@ -86,8 +86,10 @@ class Guresci(Supervisor):
         # LLM beyni (BabyLM). Yuklenemezse robot kurallarla oynar.
         self.beyin = None
         if llm_kullan:
+            modeli_hazirla()                     # bilgisayarda yoksa GitHub Release'ten indir
             if not model_uyumlu_mu():
-                print('LLM modeli bu taktiklerle henuz egitilmemis (llm\\egit_baslat.bat). Simdilik kurallarla oynuyorum.')
+                print('LLM modeli bulunamadi ya da bu taktiklerle egitilmemis. Simdilik kurallarla oynuyorum.')
+                print('(Modeli kendin uretmek icin: llm\\egit_baslat.bat)')
             else:
                 try:
                     from .llm_beyin import Beyin

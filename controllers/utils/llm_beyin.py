@@ -26,6 +26,36 @@ TAKTIK_SURUMU = 'taktik-v1'      # egitilmis modelin bu taktik listesiyle egitil
 VARSAYILAN_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', '..', 'models', 'babylm-gures')
 
+# Egitilmis model (377 MB) GitHub'in dosya sinirini astigi icin deponun "Releases" bolumunde duruyor.
+# Bilgisayarda yoksa ilk calistirmada oradan otomatik indirilir.
+MODEL_URL = 'https://github.com/bettwk/robot-guresi-yarismasi/releases/download/model-v1/'
+MODEL_DOSYALARI = ['config.json', 'generation_config.json', 'tokenizer.json',
+                   'tokenizer_config.json', 'taktik_surumu.txt', 'model.safetensors']
+
+
+def modeli_hazirla(klasor=None):
+    """Model bilgisayarda yoksa GitHub Release'ten indirir. Basariliysa True dondurur."""
+    import shutil
+    import urllib.request
+    klasor = klasor or VARSAYILAN_MODEL
+    eksik = [d for d in MODEL_DOSYALARI if not os.path.isfile(os.path.join(klasor, d))]
+    if not eksik:
+        return True
+    os.makedirs(klasor, exist_ok=True)
+    print('Egitilmis LLM modeli bulunamadi, GitHub Release\'ten indiriliyor (~380 MB, bir kez yapilir)...')
+    try:
+        for dosya in eksik:
+            hedef = os.path.join(klasor, dosya)
+            gecici = hedef + '.%d.indiriliyor' % os.getpid()   # iki robot ayni anda indirirse karismasin
+            with urllib.request.urlopen(MODEL_URL + dosya, timeout=60) as yanit, open(gecici, 'wb') as f:
+                shutil.copyfileobj(yanit, f, length=1 << 20)
+            os.replace(gecici, hedef)
+            print('  indirildi:', dosya)
+        return True
+    except Exception as hata:
+        print('Model indirilemedi:', hata)
+        return False
+
 
 def ring_bolgesi(m):
     """Ringin merkezine gore konum: m = max(|x|, |y|) (ring yaricapi 1 m)."""

@@ -10,6 +10,18 @@ RUN pip3 install --upgrade pip && \
     scipy \
     ahrs
 
+# LLM (BabyLM) icin: CPU surumu torch ve transformers
+RUN pip3 install --root-user-action=ignore --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && \
+    pip3 install --root-user-action=ignore --no-cache-dir transformers
+
+# Egitilmis LLM modelini GitHub Release'ten indir (robot kodu models/babylm-gures klasorunde arar)
+RUN mkdir -p /usr/local/webots-project/models/babylm-gures && \
+    cd /usr/local/webots-project/models/babylm-gures && \
+    for f in config.json generation_config.json tokenizer.json tokenizer_config.json taktik_surumu.txt model.safetensors; do \
+      python3 -c "import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1] + sys.argv[2], sys.argv[2])" \
+        https://github.com/bettwk/robot-guresi-yarismasi/releases/download/model-v1/ $f; \
+    done
+
 # Environment variables needed for Webots
 # https://cyberbotics.com/doc/guide/running-extern-robot-controllers#remote-extern-controllers
 ENV PYTHONPATH=${WEBOTS_HOME}/lib/controller/python
