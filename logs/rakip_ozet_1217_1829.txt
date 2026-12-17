@@ -1,0 +1,31 @@
+HAZIR RAKIPLERE KARSI (biz kirmizi, LLM)  seri: 1217_1829
+
+mod     rakip    mac   kazandik                      sn    dus    kalk   kalk_sn   arama   llm_onbellek
+-------------------------------------------------------------------------------------------------------
+KONUM   alice      2   2/2  (nakavt 2, alan 0)      24      2     0/2       -      0%   %10
+KONUM   bob        2   2/2  (nakavt 2, alan 0)      23      2     2/2     7.9      0%   %6
+KONUM   charlie    2   1/2  (nakavt 1, alan 0)      17      2     1/2     5.3      0%   %13
+KONUM   david      2   0/2  (nakavt 0, alan 0)      26      4     2/4     5.3      0%   %14
+KONUM   eve        2   2/2  (nakavt 2, alan 0)      20      1     1/1     5.3      0%   %10
+KONUM   fatima     2   1/2  (nakavt 1, alan 0)      78      7     6/7     8.7      0%   %26
+KAMERA  alice      1   0/1  (nakavt 0, alan 0)      64      1     0/1       -      0%   -
+KAMERA  bob        1   0/1  (nakavt 0, alan 0)      18      1     0/1       -      0%   -
+KAMERA  charlie    1   0/1  (nakavt 0, alan 0)      25      1     0/1       -      0%   -
+KAMERA  david      1   0/1  (nakavt 0, alan 0)      26      1     0/1       -      0%   -
+KAMERA  eve        1   0/1  (nakavt 0, alan 0)      17      1     0/1       -      0%   -
+KAMERA  fatima     1   0/1  (nakavt 0, alan 0)      29      1     0/1       -      0%   -
+RESMI   alice      1   0/1  (nakavt 0, alan 0)      14      1     0/1       -      0%   -
+RESMI   bob        1   0/1  (nakavt 0, alan 0)      14      1     0/1       -      0%   -
+RESMI   charlie    1   0/1  (nakavt 0, alan 0)      14      1     0/1       -      0%   -
+RESMI   david      1   0/1  (nakavt 0, alan 0)      14      1     0/1       -      0%   -
+RESMI   eve        1   0/1  (nakavt 0, alan 0)      14      1     0/1       -      0%   -
+RESMI   fatima     1   0/1  (nakavt 0, alan 0)      14      1     0/1       -      0%   -
+
+KONUM toplam: 8/12 mac kazanildi
+KAMERA toplam: 0/6 mac kazanildi
+RESMI toplam: 0/6 mac kazanildi
+
+sn          : ortalama mac suresi
+dus / kalk  : bizim robotun dusme sayisi / kendi basina kalktigi dusme
+arama       : rakibi goremeyip aradigi surenin orani
+llm_onbellek: LLM kararlarinin onbellekten (yeniden hesaplamadan) gelen orani

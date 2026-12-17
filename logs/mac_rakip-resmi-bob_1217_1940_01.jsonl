@@ -1,0 +1,60 @@
+{"olay": "hakem_basla", "baslangic_kaymasi": {"WRESTLER_RED": [0.027, -0.045, 0.3], "WRESTLER_BLUE": [0.048, -0.023, -4.0]}, "rakip": "rakip_bob", "mod": "RESMI", "kayit": null, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 0.0, "kirmizi": [-0.853, -0.045, 0.563], "mavi": [0.928, -0.023, 0.563], "ko": [0, 0], "coverage": [0.0, 0.0], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 1.0, "kirmizi": [-0.853, -0.045, 0.564], "mavi": [0.925, -0.023, 0.565], "ko": [0, 0], "coverage": [0.0, 0.004], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 2.0, "kirmizi": [-0.853, -0.045, 0.564], "mavi": [0.925, -0.053, 0.537], "ko": [0, 0], "coverage": [0.0, 0.084], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 3.0, "kirmizi": [-0.853, -0.045, 0.564], "mavi": [0.824, -0.033, 0.538], "ko": [0, 0], "coverage": [0.0, 0.157], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 4.0, "kirmizi": [-0.853, -0.045, 0.564], "mavi": [0.732, -0.023, 0.538], "ko": [0, 0], "coverage": [0.0, 0.242], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 5.0, "kirmizi": [-0.853, -0.045, 0.564], "mavi": [0.641, -0.013, 0.537], "ko": [0, 0], "coverage": [0.0, 0.331], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 6.0, "kirmizi": [-0.853, -0.045, 0.564], "mavi": [0.55, -0.004, 0.537], "ko": [0, 0], "coverage": [0.0, 0.421], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 7.0, "kirmizi": [-0.853, -0.045, 0.564], "mavi": [0.459, 0.004, 0.537], "ko": [0, 0], "coverage": [0.0, 0.511], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"mod": "KAMERA", "tarz": "saldirgan", "beyin": "LLM", "senkron": false, "olay": "basla", "robot": "participant", "t": 0.7, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 8.0, "kirmizi": [-0.713, -0.06, 0.547], "mavi": [0.451, 0.005, 0.536], "ko": [0, 0], "coverage": [0.165, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "push", "kaynak": "LLM", "bolge": "middle", "rakip_yerde": false, "aci": 6, "mesafe": 0.57, "olay": "karar", "robot": "participant", "t": 8.88, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 9.0, "kirmizi": [-0.553, -0.088, 0.549], "mavi": [0.451, 0.005, 0.536], "ko": [0, 0], "coverage": [0.332, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 10.0, "kirmizi": [-0.368, -0.079, 0.548], "mavi": [0.451, 0.005, 0.536], "ko": [0, 0], "coverage": [0.51, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik_sn": {"charge": 1.0, "push": 0.8}, "llm_ms": 0.3, "llm_hesaplama": 5, "llm_onbellek": 4, "llm_farkli_durum": 5, "olay": "ozet", "robot": "participant", "t": 10.01, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 11.0, "kirmizi": [-0.236, -0.067, 0.547], "mavi": [0.451, 0.005, 0.536], "ko": [0, 0], "coverage": [0.64, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 12.0, "kirmizi": [-0.094, -0.06, 0.547], "mavi": [0.451, 0.005, 0.536], "ko": [0, 0], "coverage": [0.781, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 13.0, "kirmizi": [0.048, -0.048, 0.546], "mavi": [0.451, 0.005, 0.536], "ko": [0, 0], "coverage": [0.922, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 14.0, "kirmizi": [0.172, -0.012, 0.545], "mavi": [0.459, 0.005, 0.537], "ko": [0, 0], "coverage": [1.044, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 15.0, "kirmizi": [0.135, -0.042, 0.534], "mavi": [0.459, 0.017, 0.54], "ko": [0, 0], "coverage": [1.055, 0.538], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "charge", "kaynak": "LLM", "bolge": "middle", "rakip_yerde": false, "aci": -2, "mesafe": 0.66, "olay": "karar", "robot": "participant", "t": 15.44, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"tip": "back", "taktik": "charge", "adim": 1.0, "donus": 0.0, "rakip_aci": null, "rakip_mesafe": 9.9, "olay": "dusme", "robot": "participant", "t": 15.88, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"yontem": "kalkma_hareketi", "tip": "back", "ivme": [2.9, -1.2, -3.0], "olay": "kalkma_denemesi", "robot": "participant", "t": 15.99, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 16.0, "kirmizi": [-0.123, 0.149, 0.101], "mavi": [0.618, -0.168, 0.545], "ko": [350, 0], "coverage": [1.079, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 17.0, "kirmizi": [-0.096, 0.15, 0.099], "mavi": [0.59, -0.089, 0.536], "ko": [1350, 0], "coverage": [1.08, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 18.0, "kirmizi": [0.056, 0.037, 0.3], "mavi": [0.59, -0.089, 0.536], "ko": [2350, 0], "coverage": [1.08, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 19.0, "kirmizi": [0.25, 0.032, 0.387], "mavi": [0.59, -0.089, 0.536], "ko": [3350, 0], "coverage": [1.161, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 20.0, "kirmizi": [0.325, -0.024, 0.4], "mavi": [0.59, -0.089, 0.536], "ko": [4350, 0], "coverage": [1.222, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 21.0, "kirmizi": [0.328, -0.033, 0.54], "mavi": [0.594, -0.109, 0.537], "ko": [0, 0], "coverage": [1.284, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"sure": 5.3, "olay": "kalkti", "robot": "participant", "t": 21.2, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "push", "kaynak": "LLM", "bolge": "middle", "rakip_yerde": false, "aci": -12, "mesafe": 0.35, "olay": "karar", "robot": "participant", "t": 21.2, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik_sn": {"push": 3.9, "charge": 0.3}, "llm_ms": 0.2, "llm_hesaplama": 10, "llm_onbellek": 13, "llm_farkli_durum": 10, "olay": "ozet", "robot": "participant", "t": 21.2, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 22.0, "kirmizi": [0.355, -0.007, 0.542], "mavi": [0.616, -0.118, 0.54], "ko": [0, 0], "coverage": [1.284, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 23.0, "kirmizi": [0.42, -0.006, 0.56], "mavi": [0.66, -0.089, 0.537], "ko": [0, 0], "coverage": [1.327, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "search", "kaynak": "ARAMA", "bolge": "middle", "rakip_yerde": false, "aci": null, "mesafe": 9.9, "olay": "karar", "robot": "participant", "t": 23.71, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"tip": "back", "taktik": "search", "adim": 1.0, "donus": 1.0, "rakip_aci": null, "rakip_mesafe": 9.9, "olay": "dusme", "robot": "participant", "t": 24.0, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 24.0, "kirmizi": [0.008, 0.009, 0.101], "mavi": [0.71, -0.039, 0.54], "ko": [230, 0], "coverage": [1.327, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"yontem": "kalkma_hareketi", "tip": "back", "ivme": [3.7, -0.4, -2.8], "olay": "kalkma_denemesi", "robot": "participant", "t": 24.1, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 25.0, "kirmizi": [0.061, 0.002, 0.099], "mavi": [0.7, -0.062, 0.536], "ko": [1230, 0], "coverage": [1.327, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 26.0, "kirmizi": [0.194, -0.033, 0.273], "mavi": [0.917, -0.114, 0.521], "ko": [2230, 0], "coverage": [1.327, 0.57], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 27.0, "kirmizi": [0.466, -0.095, 0.36], "mavi": [1.272, -0.171, 0.054], "ko": [2520, 710], "coverage": [1.367, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 28.0, "kirmizi": [0.521, -0.053, 0.4], "mavi": [1.272, -0.172, 0.054], "ko": [2520, 1710], "coverage": [1.421, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 29.0, "kirmizi": [0.604, -0.128, 0.473], "mavi": [1.272, -0.172, 0.054], "ko": [0, 2710], "coverage": [1.499, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"sure": 5.3, "olay": "kalkti", "robot": "participant", "t": 29.31, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "push", "kaynak": "LLM", "bolge": "edge", "rakip_yerde": false, "aci": 2, "mesafe": 2.79, "olay": "karar", "robot": "participant", "t": 29.81, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"oran": 0.31, "olay": "kenar", "robot": "participant", "t": 29.99, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 30.0, "kirmizi": [0.492, -0.197, 0.56], "mavi": [1.272, -0.172, 0.054], "ko": [0, 3710], "coverage": [1.518, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "search", "kaynak": "ARAMA", "bolge": "edge", "rakip_yerde": false, "aci": null, "mesafe": 9.9, "olay": "karar", "robot": "participant", "t": 30.32, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "go center", "kaynak": "LLM", "bolge": "edge", "rakip_yerde": false, "aci": 14, "mesafe": 2.62, "olay": "karar", "robot": "participant", "t": 30.82, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 31.0, "kirmizi": [0.645, -0.115, 0.552], "mavi": [1.272, -0.172, 0.054], "ko": [0, 4710], "coverage": [1.579, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik_sn": {"push": 1.6, "search": 0.6, "go center": 0.9}, "llm_ms": 0.7, "llm_hesaplama": 14, "llm_onbellek": 17, "llm_farkli_durum": 14, "olay": "ozet", "robot": "participant", "t": 31.2, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 32.0, "kirmizi": [0.706, -0.153, 0.553], "mavi": [1.278, -0.174, 0.053], "ko": [0, 5710], "coverage": [1.626, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"oran": 0.31, "olay": "kenar", "robot": "participant", "t": 32.6, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 33.0, "kirmizi": [0.747, -0.129, 0.546], "mavi": [1.284, -0.172, 0.054], "ko": [0, 6710], "coverage": [1.678, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"taktik": "push", "kaynak": "LLM", "bolge": "edge", "rakip_yerde": false, "aci": 16, "mesafe": 0.49, "olay": "karar", "robot": "participant", "t": 33.33, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 34.0, "kirmizi": [0.818, -0.084, 0.56], "mavi": [1.268, -0.164, 0.057], "ko": [0, 7710], "coverage": [1.725, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 35.0, "kirmizi": [0.801, -0.024, 0.546], "mavi": [1.253, -0.168, 0.053], "ko": [0, 8710], "coverage": [1.726, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"oran": 0.3, "olay": "kenar", "robot": "participant", "t": 35.52, "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "durum", "t": 36.0, "kirmizi": [0.802, 0.064, 0.549], "mavi": [1.247, -0.163, 0.055], "ko": [0, 9710], "coverage": [1.726, 0.601], "mac": "rakip-resmi-bob_1217_1940_01"}
+{"olay": "sonuc", "kazanan": "kirmizi", "neden": "nakavt", "sure_sn": 36.3, "coverage": [1.73, 0.601], "en_uzun_yerde_kalma_sn": [4.8, 10.0], "ring_disi_sn": [0.0, 10.2], "mac": "rakip-resmi-bob_1217_1940_01"}

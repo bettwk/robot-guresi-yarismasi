@@ -113,9 +113,26 @@ class Beyin:
         self.pad = self.tok.pad_token_id if self.tok.pad_token_id is not None else 0
         # Taktikler ozel token (<s>) olmadan kodlanir; prompt'un sonuna eklenince tek parca metinle ayni olur
         self.aday_idleri = [self.tok.encode(e + '.', add_special_tokens=False) for e in EYLEMLER]
+        # Durum cumlesi ayriktir (aci 10 derece, mesafe 0.1 m adimli), ayni durum mac boyunca tekrar tekrar
+        # gelir. Modelin puanlari her durum icin bir kez hesaplanip saklanir: tekrar eden kararlar ~0 ms.
+        self.onbellek = {}
+        self.isabet = 0
+        self.hesaplama = 0
+
+    def onbellekte_mi(self, prompt):
+        return prompt in self.onbellek
 
     def puanla(self, prompt):
-        """Her taktik icin modelin verdigi toplam log-olasilik."""
+        """Her taktik icin modelin verdigi toplam log-olasilik (onbellekli)."""
+        if prompt in self.onbellek:
+            self.isabet += 1
+            return self.onbellek[prompt]
+        self.hesaplama += 1
+        puanlar = self._puanla(prompt)
+        self.onbellek[prompt] = puanlar
+        return puanlar
+
+    def _puanla(self, prompt):
         torch = self.torch
         p_ids = self.tok.encode(prompt)                 # basinda <s> var
         seqs = [p_ids + c for c in self.aday_idleri]

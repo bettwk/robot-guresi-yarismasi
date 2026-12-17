@@ -70,9 +70,12 @@ class Guresci(Supervisor):
         # Dusme algilama
         self.acc = self.getDevice('accelerometer')
         self.acc.enable(self.time_step)
-        self.acc_x = deque(maxlen=10)
-        self.acc_y = deque(maxlen=10)
-        self.acc_z = deque(maxlen=10)
+        # KAMERA modu dusme algilama: ivme 0.4 sn ortalanir. Rakip testi olcumu: 0.1 sn'lik ortalamada
+        # tam hizla yuruyen robotun yana salinimi 'yan dusme' saniliyor, gereksiz kalkma hareketi
+        # robotu gercekten deviriyordu (Alice ve Bob maclarinda 1.25. saniyede).
+        self.acc_x = deque(maxlen=40)
+        self.acc_y = deque(maxlen=40)
+        self.acc_z = deque(maxlen=40)
         self.yerde = False               # su an dusmus kabul ediliyor muyuz (histerezis icin)
         self.toparlanma_sayaci = 0       # ust uste 'yari kalkmis -> toparlan' denemesi
         self.sirt_deneme = 0             # ust uste basarisiz sirtustu kalkma denemesi
@@ -101,21 +104,21 @@ class Guresci(Supervisor):
         self.ben = self.getSelf()
         self.rakip_node = self.getFromDef(rakip_def) if self.ben is not None else None
         self.konum_modu = self.rakip_node is not None
+        if not self.konum_modu:
+            # Robot supervisor degilken getSelf() bos olmayan ama gecersiz bir dugum donduruyor
+            # (yonelim NaN). Rakip-test olcumunde bu, ayaktaki robotu 'dusmus' sandirip yere atiyordu.
+            self.ben = None
 
         # LLM beyni (BabyLM). Yuklenemezse robot kurallarla oynar.
         self.beyin = None
+        self.senkron = self.getSynchronization()   # False: resmi yarisma dunyasi (simulasyon beklemez)
+        self.llm_is = None                         # arka planda dusunulen durum: (cumle, gelecek)
+        self.beyin_yukleniyor = False
+        self.llm_hazir_bildir = False
         if llm_kullan:
-            modeli_hazirla()                     # bilgisayarda yoksa GitHub Release'ten indir
-            if not model_uyumlu_mu():
-                print('LLM modeli bulunamadi ya da bu taktiklerle egitilmemis. Simdilik kurallarla oynuyorum.')
-                print('(Modeli kendin uretmek icin: llm\\egit_baslat.bat)')
-            else:
-                try:
-                    from .llm_beyin import Beyin
-                    self.beyin = Beyin()
-                    print('LLM beyni yuklendi (BabyLM)')
-                except Exception as hata:
-                    print('LLM yuklenemedi, kurallarla devam ediyorum:', hata)
+            # Rakip testi olcumu: modeli ikinci bir is parcacigindan yuklemek (torch import) Windows'ta
+            # kontrolcuyu 6 macin 5'inde kilitledi. Model her zaman ana akista, mac basinda yuklenir.
+            self.beyni_yukle()
 
         # Durum
         self.taktik = 'charge'
@@ -232,7 +235,10 @@ class Guresci(Supervisor):
         if self.yerde:
             if abs(z) > self.DIK_ESIK:
                 return None
-        elif abs(z) > self.DUSUK_ESIK and abs(x) < 7 and abs(y) < 7:
+        elif abs(z) > self.DUSUK_ESIK:
+            # Rakip testi olcumu: hizli yururken x/y ivmesi anlik 7'yi asiyor ve dik duran robot
+            # 'dusmus' saniliyordu. Dusme sadece gercek egimle (yercekimi dikeyden ~55 derece sapinca)
+            # algilanir; KONUM modundaki olcutle ayni.
             return None
         if abs(x) >= abs(y):
             return 'front' if x < 0 else 'back'
@@ -449,13 +455,61 @@ class Guresci(Supervisor):
             self.yerinde_don(-1 if self.son_yon > 0 else 1)
 
     # ================= strateji =================
+    def beyni_yukle(self):
+        try:
+            modeli_hazirla()                     # bilgisayarda yoksa GitHub Release'ten indir
+            if not model_uyumlu_mu():
+                print('LLM modeli bulunamadi ya da bu taktiklerle egitilmemis. Simdilik kurallarla oynuyorum.')
+                print('(Modeli kendin uretmek icin: llm\\egit_baslat.bat)')
+                return
+            from .llm_beyin import Beyin
+            beyin = Beyin()
+            if not self.senkron:
+                # Senkron olmayan dunyada model arka planda dusunur, robot bu sirada yurumeye devam eder.
+                from concurrent.futures import ThreadPoolExecutor
+                self.llm_havuz = ThreadPoolExecutor(max_workers=1)
+            beyin.puanla(durum_metni(0.0, 1.0, self.tarz, 'middle'))   # ilk hesap: gecikmeli yuklemeleri simdi yap
+            self.beyin = beyin
+            print('LLM beyni yuklendi (BabyLM)')
+            if self.beyin_yukleniyor:
+                self.llm_hazir_bildir = True     # olay kaydini ana dongu yazar (Webots API'si tek is parcacikli)
+        except Exception as hata:
+            print('LLM yuklenemedi, kurallarla devam ediyorum:', hata)
+        finally:
+            self.beyin_yukleniyor = False
+
     def taktik_sec(self, aci, mesafe, bolge, gorunur, rakip_yerde=False):
+        if self.llm_hazir_bildir:
+            self.llm_hazir_bildir = False
+            self.olay('llm_hazir')
         if not gorunur:
             return 'search', 'ARAMA'
         if self.beyin is not None:
             metin = durum_metni(aci, mesafe, self.tarz, bolge, rakip_yerde)
-            return self.beyin.sec(metin, ornekle=(self.tarz == 'kacak')), 'LLM'
+            ornekle = self.tarz == 'kacak'
+            if self.senkron:
+                return self.beyin.sec(metin, ornekle), 'LLM'
+            return self.llm_arka_plan(metin, ornekle), 'LLM'
         return kural_taktigi(aci, mesafe, self.tarz, bolge, rakip_yerde), 'KURAL'
+
+    def llm_arka_plan(self, metin, ornekle):
+        """Senkron olmayan dunyada (resmi yarisma dunyasi) LLM'i bloklamadan kullan. Yeni bir durum
+        arka planda puanlanirken robot son taktigine devam eder; puan gelince o karara gecer.
+        Daha once gorulmus durumlar onbellekten aninda cevaplanir."""
+        hazir = None
+        if self.llm_is is not None and self.llm_is[1].done():
+            eski, gelecek = self.llm_is
+            self.llm_is = None
+            if gelecek.exception() is not None:
+                print('LLM hatasi, kurallarla devam:', gelecek.exception())
+                self.beyin = None
+                return self.taktik
+            hazir = eski
+        if self.beyin.onbellekte_mi(metin):
+            return self.beyin.sec(metin, ornekle)
+        if self.llm_is is None:
+            self.llm_is = (metin, self.llm_havuz.submit(self.beyin.puanla, metin))
+        return self.beyin.sec(hazir, ornekle) if hazir is not None else self.taktik
 
     # ================= alan puani (kesif) =================
     def kutuyu_guncelle(self, p):
@@ -511,16 +565,22 @@ class Guresci(Supervisor):
 
     def ozet_yaz(self):
         llm_ms = round(1000 * sum(self.llm_sureleri) / len(self.llm_sureleri), 1) if self.llm_sureleri else None
-        self.olay('ozet', taktik_sn={k: round(v, 1) for k, v in self.taktik_sureleri.items()}, llm_ms=llm_ms)
+        ek = {}
+        if self.beyin is not None:
+            ek = dict(llm_hesaplama=self.beyin.hesaplama, llm_onbellek=self.beyin.isabet,
+                      llm_farkli_durum=len(self.beyin.onbellek))
+        self.olay('ozet', taktik_sn={k: round(v, 1) for k, v in self.taktik_sureleri.items()}, llm_ms=llm_ms, **ek)
         self.taktik_sureleri = {}
         self.llm_sureleri = []
 
     # ================= ana dongu =================
     def run(self):
         print('BASLADI | mod:', 'KONUM' if self.konum_modu else 'KAMERA', '| tarz:', self.tarz,
-              '| beyin:', 'LLM' if self.beyin is not None else 'KURAL')
+              '| beyin:', 'LLM' if self.beyin is not None else ('LLM yukleniyor' if self.beyin_yukleniyor else 'KURAL'),
+              '| senkron:', self.senkron)
         self.olay('basla', mod='KONUM' if self.konum_modu else 'KAMERA', tarz=self.tarz,
-                  beyin='LLM' if self.beyin is not None else 'KURAL')
+                  beyin='LLM' if self.beyin is not None else ('LLM yukleniyor' if self.beyin_yukleniyor else 'KURAL'),
+                  senkron=self.senkron)
         sayac = 0
         while self.step(self.time_step) != -1:
             # 1) Refleks: dustuysek kalk

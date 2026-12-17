@@ -4,6 +4,14 @@ Bu depo, Cyberbotics'in [Humanoid Robot Wrestling Competition](https://github.co
 
 **Hazırlayan:** Rabia Betül Polat, Ankara Üniversitesi, Yapay Zeka ve Veri Mühendisliği
 
+**▶ Bir maçı tarayıcıda 3B izleyin (kurulum gerekmez):** https://bettwk.github.io/robot-guresi-yarismasi/
+
+| Özet | |
+|---|---|
+| Cyberbotics'in 6 örnek robotuna karşı | **18/24 galibiyet** (hepsi nakavtla), resmî yarışma koşullarında 5/6 ([Bölüm 7](#7-hazır-rakiplere-karşı-test)) |
+| Kendi iki robotumuz arasında 35 maç | son sürümde düşmelerin %85'inden kendi başına kalkma, hayalet kalkış 12 → 0 ([Bölüm 6](#6-test-sonuçları)) |
+| LLM | 98.4M parametreli BabyLM, taktik doğruluğu %21 → %100 ([Bölüm 4](#4-llmin-eğitimi)) |
+
 ---
 
 ## 1. LLM nerede ve ne yapıyor?
@@ -25,7 +33,7 @@ wrestler style: aggressive. ring: middle. opponent: left 30 deg, 0.8 m. tactic: 
 wrestler style: aggressive. ring: middle. opponent: down, left 30 deg, 0.4 m. tactic:  → explore
 ```
 
-LLM her taktiğin olasılığını (log-olasılık toplamı) hesaplar ve en olası olanı seçer. Model böylece her zaman geçerli bir taktik döndürür. "Kaçak" tarzdaki robot ise olasılıklara göre örnekleme yapar; bu yüzden hareketleri önceden kestirilemez. Bir karar ortalama ~250 ms sürer (CPU).
+LLM her taktiğin olasılığını (log-olasılık toplamı) hesaplar ve en olası olanı seçer. Model böylece her zaman geçerli bir taktik döndürür. "Kaçak" tarzdaki robot ise olasılıklara göre örnekleme yapar; bu yüzden hareketleri önceden kestirilemez. Yeni bir durum için bir karar ~250 ms sürer (CPU). Durum cümlesi ayrık olduğundan (açı 10°, mesafe 0.1 m adımlı) aynı durumlar maç içinde tekrar eder; modelin puanları her durum için bir kez hesaplanıp saklanır, tekrar eden kararlar anında gelir (rakip maçlarında kararların %15–55'i).
 
 | Taktik | Anlamı |
 |---|---|
@@ -56,7 +64,9 @@ LLM her taktiğin olasılığını (log-olasılık toplamı) hesaplar ve en olas
 
 Robot kodu: [`controllers/utils/guresci.py`](controllers/utils/guresci.py). İki robot aynı kodu kullanır; [`participant.py`](controllers/participant/participant.py) (kırmızı, saldırgan) ve [`opponent.py`](controllers/opponent/opponent.py) (mavi, kaçak) yalnızca ayar dosyalarıdır.
 
-**Algılama iki modda çalışır:** [`worlds/wrestling_llm.wbt`](worlds/wrestling_llm.wbt) dünyasında robotlar `supervisor` olduğu için konumları ve gövde yönelimini doğrudan okur (KONUM modu). Orijinal yarışma dünyasında ise kod kendiliğinden **KAMERA moduna** geçer ve rakibi renginden bulur.
+**Algılama iki modda çalışır:** [`worlds/wrestling_llm.wbt`](worlds/wrestling_llm.wbt) dünyasında robotlar `supervisor` olduğu için konumları ve gövde yönelimini doğrudan okur (KONUM modu). Resmî yarışma dünyasında ([`worlds/wrestling.wbt`](worlds/wrestling.wbt)) robotlar supervisor değildir; kod kendiliğinden **KAMERA moduna** geçer: rakibi üst kamerada renginden, ring kenarını alt kamerada zemin renginden, düşmeyi ivmeölçerden anlar.
+
+**Resmî dünyada simülasyon robotu beklemez** (`synchronization FALSE`). Model düşünürken robot donmasın diye orada LLM kararları ayrı bir iş parçacığında hesaplanır; robot sonuç gelene kadar son taktiğine devam eder.
 
 ## 3. Güreş davranışları
 
@@ -137,15 +147,47 @@ Her sürüm 5 maçla test edildi. Tüm ham kayıtlar [`logs/`](logs/) klasörün
 | v7 | Yüzüstü kalkıştan önce kollar indiriliyor; robot yerdeki rakipten geri geri uzaklaşıyor | Yüzüstü kalkış 1/4 → 8/10, en uzun maçlar (ort. 79 sn) |
 | v8 | Yerdeki rakibin yanında sabit durma denendi | Robotlar birbirine dolandı, maçlar 26 sn'ye indi, kalkma %38. **Geri alındı, teslim edilen sürüm v7** |
 
-## 7. Bilinen sınırlılıklar
+## 7. Hazır rakiplere karşı test
+
+Bölüm 6'daki maçların hepsi kendi iki robotumuz arasındaydı. Robotun başka robotlara karşı ne yaptığını görmek için kırmızı robotumuz (LLM, saldırgan) Cyberbotics'in [örnek robotlarıyla](https://github.com/cyberbotics/wrestling#demo-robot-controllers) (mavi) üç koşulda dövüştürüldü ([`rakip_testi.bat`](rakip_testi.bat), [`test_araclari/rakip_testi.ps1`](test_araclari/rakip_testi.ps1)):
+
+- **KONUM:** kırmızı supervisor, rakibin konumunu doğrudan okur.
+- **KAMERA:** kırmızı rakibi yalnızca kamerayla bulur.
+- **RESMI:** resmî yarışma dünyasının koşulları: kamera + `synchronization FALSE` + gerçek zamanlı.
+
+| Rakip | Ne yapıyor | KONUM | KAMERA | RESMI | Toplam |
+|---|---|---|---|---|---|
+| Alice | yerinde el sallar | 2/2 | 0/1 | 1/1 | 3/4 |
+| Bob | ileri yürür | 2/2 | 1/1 | 1/1 | **4/4** |
+| Charlie | yürüyüp iter | 1/2 | 1/1 | 1/1 | 3/4 |
+| David | düşünce kalkar | 0/2 | 1/1 | 0/1 | 1/4 |
+| Eve | kamerayla rakibi izler, yana kaçar | 2/2 | 1/1 | 1/1 | **4/4** |
+| Fatima | ters kinematikli yürüyüşle rakibe yönelir | 1/2 | 1/1 | 1/1 | 3/4 |
+| **Toplam** | | **8/12** | **5/6** | **5/6** | **18/24** |
+
+Bütün galibiyetler nakavtla geldi. Ham kayıtlar `logs/mac_rakip-*` dosyalarında, özetler `logs/rakip_ozet_*.txt` dosyalarındadır (KONUM: seri `1217_1829`; KAMERA ve RESMI: düzeltmelerden sonraki seri `1217_1940`).
+
+**Bu test üç gizli hata buldu** (hepsi yalnızca kamera / resmî dünyada ortaya çıkıyordu, kendi maçlarımızda hiç görünmemişti):
+
+| Ölçülen | Sebep | Düzeltme | Sonuç |
+|---|---|---|---|
+| Kamera modunda 0/12: robot 0.01. saniyede "düştüm" deyip kendini yere atıyor | Supervisor olmayan robotta Webots `getSelf()` boş değil ama geçersiz (yönelimi NaN) bir düğüm döndürüyor; kod onu geçerli sanıyordu | Konum modu yoksa bu düğüm kullanılmaz | Robot güreşmeye başladı (2/6) |
+| Resmî koşulda 6 maçın 5'inde robot hiç kıpırdamadı | Modeli ikinci bir iş parçacığında yüklemek (torch) Windows'ta kontrolcüyü kilitliyordu | Model maç başında ana akışta yüklenir, iş parçacığı yalnızca hesap yapar | Robot donmuyor |
+| Alice ve Bob maçlarında 1.25. saniyede düşme | Tam hızla yürürken yana salınım, 0.1 sn'lik ivme ortalamasında "yan düşme" sanılıyor; gereksiz kalkma hareketi robotu gerçekten deviriyordu | İvme 0.4 sn ortalanır | KAMERA 2/6 → **5/6**, RESMI 1/6 → **5/6** |
+
+Karşılaştırma için: aynı örnek robotlarla test eden diğer bir LLM'li çözüm 15/24 kazanıyor. Örnek robotlar birbirinden farklı şekilde zor; tek tek sonuçlar 1–2 maçlık olduğundan oynaktır.
+
+## 8. Bilinen sınırlılıklar
 
 - Düşmelerin çoğu itişme (temas) sırasında olur; bu güreşin doğası gereğidir. Yan düşüşlerde kalkış bazen 2–3 deneme sürer.
 - En riskli an hâlâ yerdeki rakibin yakınında olmaktır: kalkmaya çalışan robotun kolları ve bacakları ayaktaki robota çarpabilir.
 - Her sürüm 5 maçla test edildi. Kazanan dağılımı bu kadar küçük bir örneklemde oynaktır, bu yüzden kararlarda kalkma ve düşme ölçümleri esas alındı.
 - LLM şu an öğretmen kuralları taklit ediyor, bu yüzden kurallardan daha iyi oynamıyor. Bir sonraki adım, maç sonuçlarını ödül olarak kullanıp modeli pekiştirmeli öğrenmeyle eğitmek olabilir; bu, büyük dil modellerinin eğitimindeki RLHF aşamasının küçük ölçekli bir karşılığıdır.
+- David'e karşı 4 maçın 1'i kazanıldı: David itildiğinde kalkıp yürümeye devam ediyor, robotumuz ise temas sırasında düşüyor.
+- Kamera modunda mesafe, rakibin görüntüdeki büyüklüğünden kaba bir tahminle hesaplanır.
 - Yarışmanın çevrimiçi değerlendirme sunucusu (cyberbotics/wrestling GitHub Actions) şu an maç çalıştırmadığı için leaderboard güncellenmiyor. Bu yüzden testler yerelde, resmî kuralları uygulayan test hakemiyle yapıldı.
 
-## 8. Çalıştırma
+## 9. Çalıştırma
 
 **Gereksinimler:** Webots **R2023b**, Python 3, ve şu kütüphaneler:
 
@@ -158,11 +200,13 @@ python -m pip install torch transformers ahrs scipy numpy
 2. ▶ ile başlatın. İlk çalıştırmada eğitilmiş model (~380 MB) otomatik indirilir.
 3. Konsolda LLM'in kararları görünür: `[LLM] rakip +20 derece, 0.80 m | ring: middle -> flank left`
 
-**Testleri tekrarlamak için:** [`mac_testi.bat`](mac_testi.bat) dosyasını çalıştırın, maç sayısını ve bir etiket girin. Bittiğinde `python test_araclari/karsilastir.py` bütün serileri karşılaştırır.
+**Testleri tekrarlamak için:** [`mac_testi.bat`](mac_testi.bat) dosyasını çalıştırın, maç sayısını ve bir etiket girin. Bittiğinde `python test_araclari/karsilastir.py` bütün serileri karşılaştırır. Hazır rakiplere karşı test için [`rakip_testi.bat`](rakip_testi.bat) (örnek rakiplerin kamera kodu `opencv-python` ister; betik kurar).
+
+**Resmî yarışma dünyası:** [`worlds/wrestling.wbt`](worlds/wrestling.wbt) Cyberbotics'in orijinalidir (resmî hakem, robotlar supervisor değil, `synchronization FALSE`). Robot burada KAMERA modunda oynar.
 
 **Modeli yeniden üretmek için:** [BabyLM modelini](https://huggingface.co/BabyLM-community/babylm-baseline-100m-gpt2/tree/main) `models/babylm/` klasörüne indirip [`llm/egit_baslat.bat`](llm/egit_baslat.bat) dosyasını çalıştırın. Veri sabit bir rastgelelik tohumuyla üretildiği için aynı sonuç elde edilir.
 
-## 9. Dosya yapısı
+## 10. Dosya yapısı
 
 ```
 controllers/
@@ -172,7 +216,8 @@ controllers/
   utils/llm_beyin.py           LLM entegrasyonu (durum cümlesi, taktik puanlama, model indirme)
   utils/taktik_kurallari.py    Öğretmen kurallar (eğitim verisi için)
   utils/gait_manager.py ...    Cyberbotics yürüyüş kontrolcüsü
-  hakem_test/hakem_test.py     Test hakemi (resmî kurallar + rastgele başlangıç + kayıt)
+  hakem_test/hakem_test.py     Test hakemi (resmî kurallar + rastgele başlangıç + kayıt + 3B animasyon)
+  rakip_alice ... rakip_fatima Cyberbotics örnek robotları (test rakibi, Apache 2.0, değiştirilmeden)
 llm/
   veri_uret.py, egit.py        Veri üretimi ve ince ayar
   egit_baslat.bat              Tek tıkla kurulum + eğitim (Windows)
@@ -180,11 +225,15 @@ llm/
 test_araclari/
   mac_testi.ps1                Toplu maç çalıştırıcı (mac_testi.bat bunu başlatır)
   analiz.py                    Bir test serisinin özeti
-  karsilastir.py               Bütün serilerin karşılaştırması
+  karsilastir.py               Kendi serilerimizin karşılaştırması
+  rakip_testi.ps1              Hazır rakiplere karşı toplu maç (rakip_testi.bat bunu başlatır)
+  rakip_analiz.py              Hazır rakip testinin özeti
+docs/                          Tarayıcıda izlenebilir maç kaydı (GitHub Pages)
 logs/                          Maç kayıtları, seri özetleri, karşılaştırma tablosu
 worlds/
   wrestling_llm.wbt            Gösterim dünyası (resmî hakem)
   wrestling_test.wbt           Test dünyası (test hakemi)
+  wrestling.wbt                Resmî yarışma dünyası (Cyberbotics orijinali)
 ```
 
 Şablonun orijinal yarışma açıklaması için: [cyberbotics/wrestling](https://github.com/cyberbotics/wrestling)

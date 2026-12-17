@@ -1,4 +1,4 @@
-"""Tum test serilerini (v2, v3, ...) tek tabloda karsilastirir.
+"""Kendi iki robotumuzun test serilerini (v2, v3, ...) tek tabloda karsilastirir.
 
 Kullanim:  python test_araclari/karsilastir.py
 Girdi   :  logs/mac_<etiket>_<tarih>_<NN>.jsonl  (hakem_test ve robotlarin olay kayitlari)
@@ -31,6 +31,8 @@ def ozetten_say(seri, etiket):
 def main():
     seriler = collections.OrderedDict()
     for yol in sorted(glob.glob(os.path.join(KLASOR, 'mac_*.jsonl'))):
+        if os.path.basename(yol).startswith(('mac_rakip-', 'mac_kayit_')):
+            continue              # hazir rakip maclari rakip_analiz.py ile ayri ozetlenir
         seriler.setdefault(seri_adi(yol), []).append(yol)
 
     satirlar = []

@@ -1,0 +1,35 @@
+{"olay": "hakem_basla", "baslangic_kaymasi": {"WRESTLER_RED": [-0.042, 0.04, -7.1], "WRESTLER_BLUE": [0.04, 0.018, 5.5]}, "rakip": "rakip_charlie", "mod": "RESMI", "kayit": null, "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 0.0, "kirmizi": [-0.922, 0.04, 0.563], "mavi": [0.92, 0.018, 0.563], "ko": [0, 0], "coverage": [0.0, 0.0], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"mod": "KAMERA", "tarz": "saldirgan", "beyin": "LLM yukleniyor", "senkron": false, "olay": "basla", "robot": "participant", "t": 0.78, "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 1.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.921, 0.018, 0.538], "ko": [0, 0], "coverage": [0.0, 0.061], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 2.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.801, -0.0, 0.539], "ko": [0, 0], "coverage": [0.0, 0.155], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 3.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.707, 0.007, 0.538], "ko": [0, 0], "coverage": [0.0, 0.245], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 4.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.612, 0.0, 0.538], "ko": [0, 0], "coverage": [0.0, 0.34], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 5.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.512, -0.003, 0.538], "ko": [0, 0], "coverage": [0.0, 0.439], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 6.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.416, -0.014, 0.538], "ko": [0, 0], "coverage": [0.0, 0.532], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 7.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.326, -0.028, 0.537], "ko": [0, 0], "coverage": [0.0, 0.627], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 8.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.229, -0.041, 0.536], "ko": [0, 0], "coverage": [0.0, 0.725], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 9.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.136, -0.058, 0.536], "ko": [0, 0], "coverage": [0.0, 0.817], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 10.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [0.046, -0.084, 0.536], "ko": [0, 0], "coverage": [0.0, 0.911], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 11.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [-0.052, -0.108, 0.536], "ko": [0, 0], "coverage": [0.0, 1.01], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 12.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [-0.146, -0.137, 0.536], "ko": [0, 0], "coverage": [0.0, 1.105], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 13.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [-0.237, -0.172, 0.537], "ko": [0, 0], "coverage": [0.0, 1.199], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 14.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [-0.333, -0.201, 0.537], "ko": [0, 0], "coverage": [0.0, 1.296], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 15.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [-0.426, -0.228, 0.537], "ko": [0, 0], "coverage": [0.0, 1.391], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 16.0, "kirmizi": [-0.922, 0.04, 0.564], "mavi": [-0.514, -0.257, 0.538], "ko": [0, 0], "coverage": [0.0, 1.484], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 17.0, "kirmizi": [-0.922, 0.041, 0.564], "mavi": [-0.608, -0.277, 0.539], "ko": [0, 0], "coverage": [0.014, 1.58], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 18.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-0.678, -0.32, 0.538], "ko": [0, 0], "coverage": [0.031, 1.659], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 19.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-0.765, -0.349, 0.537], "ko": [0, 0], "coverage": [0.031, 1.749], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 20.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-0.859, -0.375, 0.536], "ko": [0, 0], "coverage": [0.031, 1.845], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 21.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-0.947, -0.404, 0.535], "ko": [0, 0], "coverage": [0.031, 1.937], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 22.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.599, -0.371, 0.177], "ko": [0, 730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 23.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.479, -0.582, 0.259], "ko": [0, 1730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 24.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.449, -0.637, 0.256], "ko": [0, 2730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 25.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.565, -0.466, 0.187], "ko": [0, 3730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 26.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.591, -0.211, 0.134], "ko": [0, 4730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 27.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.604, -0.097, 0.053], "ko": [0, 5730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 28.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.595, -0.107, 0.049], "ko": [0, 6730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 29.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.588, -0.105, 0.052], "ko": [0, 7730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 30.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.58, -0.105, 0.053], "ko": [0, 8730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "durum", "t": 31.0, "kirmizi": [-0.918, 0.043, 0.564], "mavi": [-1.576, -0.098, 0.05], "ko": [0, 9730], "coverage": [0.031, 1.989], "mac": "rakip-resmi-charlie_1217_1910_01"}
+{"olay": "sonuc", "kazanan": "kirmizi", "neden": "nakavt", "sure_sn": 31.3, "coverage": [0.031, 1.989], "en_uzun_yerde_kalma_sn": [0.0, 10.0], "ring_disi_sn": [0.0, 10.0], "mac": "rakip-resmi-charlie_1217_1910_01"}

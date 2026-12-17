@@ -1,0 +1,38 @@
+{"mod": "KAMERA", "tarz": "saldirgan", "beyin": "LLM", "senkron": true, "olay": "basla", "robot": "participant", "t": 0.0, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "hakem_basla", "baslangic_kaymasi": {"WRESTLER_RED": [-0.026, -0.035, 3.0], "WRESTLER_BLUE": [0.027, 0.049, -4.3]}, "rakip": "rakip_eve", "mod": "KAMERA", "kayit": null, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 0.0, "kirmizi": [-0.906, -0.035, 0.563], "mavi": [0.907, 0.049, 0.563], "ko": [0, 0], "coverage": [0.0, 0.0], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 1.0, "kirmizi": [-0.831, -0.036, 0.55], "mavi": [0.898, -0.038, 0.538], "ko": [0, 0], "coverage": [0.083, 0.194], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 2.0, "kirmizi": [-0.616, -0.016, 0.548], "mavi": [0.91, 0.096, 0.538], "ko": [0, 0], "coverage": [0.295, 0.199], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 3.0, "kirmizi": [-0.399, -0.025, 0.549], "mavi": [0.902, -0.003, 0.537], "ko": [0, 0], "coverage": [0.51, 0.23], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik": "push", "kaynak": "LLM", "bolge": "middle", "rakip_yerde": false, "aci": -18, "mesafe": 0.62, "olay": "karar", "robot": "participant", "t": 4.0, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 4.0, "kirmizi": [-0.197, 0.012, 0.546], "mavi": [0.893, -0.078, 0.539], "ko": [0, 0], "coverage": [0.713, 0.233], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 5.0, "kirmizi": [-0.014, 0.024, 0.549], "mavi": [0.906, 0.04, 0.538], "ko": [0, 0], "coverage": [0.898, 0.26], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik": "charge", "kaynak": "LLM", "bolge": "middle", "rakip_yerde": false, "aci": -23, "mesafe": 0.69, "olay": "karar", "robot": "participant", "t": 6.0, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 6.0, "kirmizi": [0.17, 0.072, 0.546], "mavi": [0.893, -0.092, 0.537], "ko": [0, 0], "coverage": [1.085, 0.291], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik": "push", "kaynak": "LLM", "bolge": "edge", "rakip_yerde": false, "aci": -23, "mesafe": 0.39, "olay": "karar", "robot": "participant", "t": 7.0, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 7.0, "kirmizi": [0.327, 0.096, 0.547], "mavi": [0.906, -0.043, 0.537], "ko": [0, 0], "coverage": [1.246, 0.291], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 8.0, "kirmizi": [0.437, 0.121, 0.547], "mavi": [0.868, -0.131, 0.539], "ko": [0, 0], "coverage": [1.355, 0.295], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 9.0, "kirmizi": [0.573, 0.103, 0.547], "mavi": [0.878, -0.11, 0.538], "ko": [0, 0], "coverage": [1.492, 0.309], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik_sn": {"charge": 4.5, "push": 5.0}, "llm_ms": 95.7, "llm_hesaplama": 10, "llm_onbellek": 11, "llm_farkli_durum": 10, "olay": "ozet", "robot": "participant", "t": 10.0, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 10.0, "kirmizi": [0.676, 0.109, 0.544], "mavi": [0.94, -0.036, 0.537], "ko": [0, 0], "coverage": [1.595, 0.314], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 11.0, "kirmizi": [0.664, 0.109, 0.537], "mavi": [0.893, -0.096, 0.538], "ko": [0, 0], "coverage": [1.605, 0.32], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik": "search", "kaynak": "ARAMA", "bolge": "middle", "rakip_yerde": false, "aci": null, "mesafe": 9.9, "olay": "karar", "robot": "participant", "t": 11.5, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"tip": "back", "taktik": "search", "adim": 1.0, "donus": 1.0, "rakip_aci": null, "rakip_mesafe": 9.9, "olay": "dusme", "robot": "participant", "t": 11.65, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"yontem": "kalkma_hareketi", "tip": "back", "ivme": [3.4, -0.5, -1.2], "olay": "kalkma_denemesi", "robot": "participant", "t": 11.76, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 12.0, "kirmizi": [0.445, 0.462, 0.105], "mavi": [1.298, -0.383, 0.348], "ko": [540, 0], "coverage": [1.679, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 13.0, "kirmizi": [0.437, 0.439, 0.103], "mavi": [1.343, -0.435, 0.054], "ko": [640, 900], "coverage": [1.679, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 14.0, "kirmizi": [0.614, 0.246, 0.352], "mavi": [1.295, -0.364, 0.19], "ko": [640, 1900], "coverage": [1.679, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 15.0, "kirmizi": [0.819, 0.189, 0.399], "mavi": [1.121, -0.186, 0.317], "ko": [640, 2900], "coverage": [1.805, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 16.0, "kirmizi": [0.871, 0.156, 0.421], "mavi": [1.129, -0.253, 0.354], "ko": [640, 3900], "coverage": [1.856, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"sure": 5.3, "olay": "kalkti", "robot": "participant", "t": 16.97, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 17.0, "kirmizi": [0.804, 0.057, 0.536], "mavi": [1.472, -0.419, 0.072], "ko": [0, 4900], "coverage": [1.861, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik": "go center", "kaynak": "LLM", "bolge": "edge", "rakip_yerde": false, "aci": 0, "mesafe": 1.59, "olay": "karar", "robot": "participant", "t": 17.47, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"oran": 0.26, "olay": "kenar", "robot": "participant", "t": 17.66, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 18.0, "kirmizi": [0.806, 0.05, 0.547], "mavi": [1.423, -0.429, 0.05], "ko": [0, 5900], "coverage": [1.861, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik": "push", "kaynak": "LLM", "bolge": "edge", "rakip_yerde": false, "aci": 21, "mesafe": 0.54, "olay": "karar", "robot": "participant", "t": 18.47, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 19.0, "kirmizi": [0.872, 0.154, 0.548], "mavi": [1.323, -0.289, 0.247], "ko": [0, 6900], "coverage": [1.861, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"taktik_sn": {"push": 1.5, "search": 0.7, "go center": 2.5}, "llm_ms": 123.1, "llm_hesaplama": 15, "llm_onbellek": 14, "llm_farkli_durum": 15, "olay": "ozet", "robot": "participant", "t": 20.0, "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 20.0, "kirmizi": [0.904, 0.259, 0.55], "mavi": [1.148, -0.238, 0.337], "ko": [0, 7900], "coverage": [1.896, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 21.0, "kirmizi": [0.947, 0.396, 0.544], "mavi": [1.148, -0.234, 0.354], "ko": [0, 8900], "coverage": [1.931, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "durum", "t": 22.0, "kirmizi": [1.219, 0.502, 0.504], "mavi": [1.501, -0.388, 0.051], "ko": [0, 9900], "coverage": [1.978, 0.355], "mac": "rakip-kamera-eve_1217_1940_01"}
+{"olay": "sonuc", "kazanan": "kirmizi", "neden": "nakavt", "sure_sn": 22.1, "coverage": [1.978, 0.355], "en_uzun_yerde_kalma_sn": [0.6, 10.0], "ring_disi_sn": [0.6, 10.7], "mac": "rakip-kamera-eve_1217_1940_01"}

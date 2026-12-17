@@ -8,6 +8,12 @@ Kurallar (resmi hakemden):
     nakavt sayaci isler; basi tekrar 0.45 m'nin ustune cikinca sifirlanir. 10 sn dolarsa nakavt.
   - Nakavt yoksa ring icinde gezilen alanin kosegeni (coverage) buyuk olan kazanir (esitlikte mavi).
 
+Ortam degiskenleri (test_araclari/*.ps1 ayarlar):
+  MAC_ID     : kayit dosyasinin adi (logs/mac_<MAC_ID>.jsonl)
+  RAKIP      : mavi robotun kontrolcusu (orn. rakip_fatima), sadece kayda yazilir
+  TEST_MODU  : kirmizinin algilama modu (KONUM / KAMERA), sadece kayda yazilir
+  KAYIT      : doluysa maci tarayicida izlenebilir 3B animasyon olarak docs/<KAYIT>.html dosyasina kaydeder
+
 Testlerin istatistiksel olarak anlamli olmasi icin (fizik motoru deterministik oldugundan ayni
 baslangic hep ayni maci uretir) robotlarin baslangic konumu +-5 cm, yonu +-10 derece rastgele kaydirilir.
 """
@@ -24,6 +30,7 @@ KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 LOG_KLASORU = os.path.join(KOK, 'logs')
 MAC_ID = os.environ.get('MAC_ID', 'manuel_' + zaman.strftime('%Y%m%d_%H%M%S'))
 SURE_MS = 3 * 60 * 1000
+KAYIT = os.environ.get('KAYIT', '').strip()
 
 
 def kaydet(veri):
@@ -57,7 +64,15 @@ class HakemTest(Supervisor):
         en_uzun_ko = [0, 0]
         ring_disi_ms = [0, 0]
         t = 0
-        kaydet({'olay': 'hakem_basla', 'baslangic_kaymasi': kayma})
+        kayit_yolu = None
+        if KAYIT:
+            os.makedirs(os.path.join(KOK, 'docs'), exist_ok=True)
+            kayit_yolu = os.path.abspath(os.path.join(KOK, 'docs', KAYIT + '.html'))
+            if not self.animationStartRecording(kayit_yolu):
+                print('Animasyon kaydi baslatilamadi:', kayit_yolu)
+                kayit_yolu = None
+        kaydet({'olay': 'hakem_basla', 'baslangic_kaymasi': kayma, 'rakip': os.environ.get('RAKIP', 'opponent'),
+                'mod': os.environ.get('TEST_MODU', ''), 'kayit': kayit_yolu})
         while True:
             for i in range(2):
                 p = kafa[i].getPosition()
@@ -100,6 +115,19 @@ class HakemTest(Supervisor):
                  'ring_disi_sn': [round(r / 1000, 1) for r in ring_disi_ms]}
         kaydet(sonuc)
         print('SONUC:', sonuc)
+        if kayit_yolu:
+            self.animationStopRecording()
+            for _ in range(5):            # dosyalarin yazilmasi icin birkac adim bekle
+                self.step(ts)
+            # Webots sayfaya mutlak dosya yollari yaziyor; GitHub Pages'te calismasi icin goreli yap
+            try:
+                with open(kayit_yolu, encoding='utf-8') as f:
+                    sayfa = f.read()
+                sayfa = sayfa.replace(os.path.dirname(kayit_yolu) + os.sep, '')
+                with open(kayit_yolu, 'w', encoding='utf-8') as f:
+                    f.write(sayfa)
+            except OSError as hata:
+                print('Animasyon sayfasi duzenlenemedi:', hata)
         self.simulationQuit(0)
 
 

@@ -1,0 +1,24 @@
+HAZIR RAKIPLERE KARSI (biz kirmizi, LLM)  seri: 1217_1929
+
+mod     rakip    mac   kazandik                      sn    dus    kalk   kalk_sn   arama   llm_onbellek
+-------------------------------------------------------------------------------------------------------
+KAMERA  alice      1   0/1  (nakavt 0, alan 0)      12      3     2/3     3.8      0%   -
+KAMERA  bob        1   0/1  (nakavt 0, alan 0)      12      2     1/2     1.0      0%   -
+KAMERA  charlie    1   1/1  (nakavt 1, alan 0)      20      1     1/1     5.6      0%   %13
+KAMERA  david      1   0/1  (nakavt 0, alan 0)      22      2     1/2     7.2      0%   %0
+KAMERA  eve        1   1/1  (nakavt 1, alan 0)      44      2     1/2    22.3      0%   %29
+KAMERA  fatima     1   0/1  (nakavt 0, alan 0)      23      2     1/2     7.3      0%   %0
+RESMI   alice      1   0/1  (nakavt 0, alan 0)      23      1     0/1       -      0%   %38
+RESMI   bob        1   0/1  (nakavt 0, alan 0)      26      2     1/2     1.0      0%   -
+RESMI   charlie    1   1/1  (nakavt 1, alan 0)      34      3     3/3     5.2      0%   %50
+RESMI   david      1   0/1  (nakavt 0, alan 0)      40      2     1/2    10.5      0%   %47
+RESMI   eve        1   1/1  (nakavt 1, alan 0)      35      1     1/1    11.4      0%   %55
+RESMI   fatima     1   0/1  (nakavt 0, alan 0)      41      6     5/6     4.2      0%   %52
+
+KAMERA toplam: 2/6 mac kazanildi
+RESMI toplam: 2/6 mac kazanildi
+
+sn          : ortalama mac suresi
+dus / kalk  : bizim robotun dusme sayisi / kendi basina kalktigi dusme
+arama       : rakibi goremeyip aradigi surenin orani
+llm_onbellek: LLM kararlarinin onbellekten (yeniden hesaplamadan) gelen orani
