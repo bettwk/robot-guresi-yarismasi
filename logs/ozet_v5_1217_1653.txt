@@ -1,0 +1,34 @@
+MAC SERISI OZETI  (etiket: v5_1217_1653)  -  tamamlanan mac: 5
+
+Sonuclar: kirmizi nakavt ile: 2, mavi nakavt ile: 3
+
+#    mac                        kazanan   neden   cov_K  cov_M  yerde_K yerde_M   disK    disM  
+1    mac_v5_1217_1653_01        kirmizi   nakavt  1.32   1.59   9.9     10.0      0.0     0.0   
+2    mac_v5_1217_1653_02        kirmizi   nakavt  2.20   2.49   5.6     10.0      0.0     18.4  
+3    mac_v5_1217_1653_03        mavi      nakavt  2.37   2.49   10.0    9.9       0.0     0.9   
+4    mac_v5_1217_1653_04        mavi      nakavt  1.94   1.37   10.0    6.3       10.3    0.0   
+5    mac_v5_1217_1653_05        mavi      nakavt  1.49   1.27   10.0    1.8       0.0     0.0   
+
+--- KIRMIZI (participant) ---
+  mac basina dusme       : 3.2  (toplam 16)
+  ortalama kalkma suresi : 6.6 sn  (en uzun 10.4 sn)
+  hic kalkamadigi dusme  : 4
+  yanlis "kalkti" tespiti: 0   (kafa hala yerdeyken)
+  kalkinca 2 sn icinde tekrar dusme: 2
+  mac basina kenar kacisi: 0.0
+  dusme tipleri          : {'back': 8, 'side_left': 4, 'front': 4}
+  dusmeden onceki taktik : {'explore': 9, 'push': 7}
+  taktik dagilimi (%)    : push 45, explore 40, charge 13, go center 2
+  LLM karar suresi       : 254 ms ortalama
+
+--- MAVI (opponent) ---
+  mac basina dusme       : 3.8  (toplam 19)
+  ortalama kalkma suresi : 9.0 sn  (en uzun 15.7 sn)
+  hic kalkamadigi dusme  : 4
+  yanlis "kalkti" tespiti: 0   (kafa hala yerdeyken)
+  kalkinca 2 sn icinde tekrar dusme: 1
+  mac basina kenar kacisi: 1.0
+  dusme tipleri          : {'back': 10, 'front': 2, 'side_right': 4, 'side_left': 3}
+  dusmeden onceki taktik : {'push': 12, 'explore': 6, 'dodge left': 1}
+  taktik dagilimi (%)    : push 49, explore 17, go center 10, flank left 9, dodge left 5, flank right 5, dodge right 5
+  LLM karar suresi       : 285 ms ortalama

@@ -13,11 +13,15 @@ Iki modda calisir (otomatik secilir):
   KAMERA modu: supervisor degilse (yarisma sunucusunda da boyle) rakibi kamerayla arar.
 """
 
+import json
 import math
+import os
 import random
 import sys
+import time as zaman
 from collections import deque
 
+import numpy as np
 from controller import Supervisor
 
 from .motion_library import MotionLibrary
@@ -34,10 +38,19 @@ except Exception as hata:          # ahrs / scipy kurulu degilse
 
 class Guresci(Supervisor):
     KARAR_ARALIGI = 0.5        # sn: taktik bu siklikla yeniden secilir
-    MIN_YARICAP = 0.15         # m: en keskin donus (daha kucugu 'yerinde don' olur)
+    MIN_YARICAP = 0.25         # m: yururken en keskin donus (v4: 0.15 m'lik keskin kavislerde sirtustu dusme)
+    DONUS_ADIM_AZALTMA = 0.6   # keskin donerken adim boyu bu oranda kisalir
     KENAR_M = 0.80             # KONUM: max(|x|,|y|) bunu asarsa ve disari bakiyorsa ortaya don
     KENAR_KAMERA = 0.25        # KAMERA: alt kamerada ring disi orani bunu asarsa ortaya don
     YAKIN_BOYUT = 0.03         # KAMERA: rakibin goruntudeki boyutu bundan buyukse 'yakin'
+    DENGELENME_SN = 1.0        # kalktiktan sonra dengelenme suresi (once 0.4 sn hareketsiz, sonra yerinde adim)
+    DIK_ESIK = 7.5             # KAMERA modu: |acc_z| bundan buyukse DIK (egim < ~40 derece)
+    DUSUK_ESIK = 5.5           # KAMERA modu: |acc_z| bundan kucukse DUSMUS (egim > ~55 derece)
+    DIK_COS = 0.77             # KONUM modu: govde ekseninin dikeyle acisinin kosinusu; ustu dik (< ~40 derece)
+    DUSUK_COS = 0.57           # KONUM modu: alti dusmus (> ~55 derece)
+    YAKIN_ADIM = 0.6           # rakibe yakinken adim boyu (1.0 = tam adim): itisirken daha dengeli
+    KESIF_NOKTALARI = [(0.6, 0.6), (0.6, -0.6), (-0.6, 0.6), (-0.6, -0.6),
+                       (0.0, 0.65), (0.0, -0.65), (0.65, 0.0), (-0.65, 0.0)]
 
     def __init__(self, rakip_def, rakip_rengi, tarz, llm_kullan=True):
         super().__init__()
@@ -59,6 +72,12 @@ class Guresci(Supervisor):
         self.acc.enable(self.time_step)
         self.acc_x = deque(maxlen=10)
         self.acc_y = deque(maxlen=10)
+        self.acc_z = deque(maxlen=10)
+        self.yerde = False               # su an dusmus kabul ediliyor muyuz (histerezis icin)
+        self.toparlanma_sayaci = 0       # ust uste 'yari kalkmis -> toparlan' denemesi
+        self.sirt_deneme = 0             # ust uste basarisiz sirtustu kalkma denemesi
+        self.geri_cekil = False          # yerdeki rakip cok yakin: ona bakarak geri geri uzaklas
+        self.donus_orani = 0.0           # son yuruyus komutundaki donus keskinligi (0..1)
         self.yan_deneme = 0
 
         # Kollar
@@ -110,6 +129,30 @@ class Guresci(Supervisor):
         self.kamera = (None, 0.0, 0.0)  # (konum, boyut, kenar)
         random.seed()
 
+        # Olay kaydi (logs/ klasoru): dusme, kalkma suresi, kenar, taktik dagilimi, LLM suresi
+        kok = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+        self.mac_id = os.environ.get('MAC_ID', 'manuel_' + zaman.strftime('%Y%m%d_%H%M%S'))
+        self.log_dosyasi = os.path.join(kok, 'logs', 'mac_%s.jsonl' % self.mac_id)
+        self.isim = self.getName()
+        self.dusme_zamani = None
+        self.dusme_bilgisi = None
+        self.taktik_sureleri = {}
+        self.llm_sureleri = []
+        self.son_ozet = 0.0
+        self.son_aci_mesafe = (None, None)
+        self.dengelenme_bitis = 0.0     # kalktiktan sonra bu zamana kadar yerinde adimla
+        self.adim_boyu = None
+        self.kutu_min = None            # kendi gezdigimiz alan (alan puani icin)
+        self.kutu_max = None
+        self.kesif_hedef = None
+        self.kesif_secim_zamani = -10.0
+        self.rakip_kafa = None
+        if self.rakip_node is not None:
+            try:
+                self.rakip_kafa = self.rakip_node.getFromProtoDef('HEAD_SLOT')
+            except Exception:
+                self.rakip_kafa = None
+
     # ================= motion dosyalari (sadece kalkarken) =================
     def stop_motion(self):
         if self.current is not None:
@@ -122,6 +165,22 @@ class Guresci(Supervisor):
             if self.step(self.time_step) == -1:
                 sys.exit(0)
             self.update_acc()
+            self.denge_sensorunu_guncelle()
+
+    def denge_sensorunu_guncelle(self):
+        """Yuruyus kontrolcusunun egim tahmini robot yerdeyken de guncel kalmali; yoksa robot
+        kalkinca kendini hala yatiyor sanip bacaklarini sert savurur ve yeniden duser."""
+        try:
+            self.gait.gait_generator.pose_estimator.update_pose_estimation()
+        except Exception:
+            pass
+
+    def denge_sensorunu_sifirla(self):
+        """Robot ayakta oldugu kesinken egim tahminini 'dik' durumuna sifirla (birikmis hatayi sil)."""
+        try:
+            self.gait.gait_generator.pose_estimator.Q = np.array([1.0, 0.0, 0.0, 0.0])
+        except Exception:
+            pass
 
     def play_to_end(self, name):
         self.stop_motion()
@@ -133,51 +192,127 @@ class Guresci(Supervisor):
 
     # ================= dusme algilama ve kalkma =================
     def update_acc(self):
-        x, y, _ = self.acc.getValues()
+        x, y, z = self.acc.getValues()
         self.acc_x.append(x)
         self.acc_y.append(y)
+        self.acc_z.append(z)
+
+    def egim(self):
+        n = len(self.acc_x)
+        return sum(self.acc_x) / n, sum(self.acc_y) / n, sum(self.acc_z) / n
+
+    def govde_ekseni(self):
+        """KONUM modu: simulasyondan govdenin gercek yonu.
+        (dikey, ileri, yan) = govdenin z, x, y eksenlerinin dunyada yukari bakan bilesenleri."""
+        R = self.ben.getOrientation()
+        return R[8], R[6], R[7]
 
     def fall_state(self):
+        if self.ben is not None:
+            # KONUM modu: govdenin yonunu dogrudan simulasyondan oku (ivmeolcer tahmini gerekmez)
+            dikey, ileri, yan = self.govde_ekseni()
+            if self.yerde:
+                if dikey > self.DIK_COS:
+                    return None
+            elif dikey > self.DUSUK_COS:
+                return None
+            if abs(ileri) >= abs(yan):
+                return 'back' if ileri > 0 else 'front'
+            return 'side_right' if yan > 0 else 'side_left'
+        return self.fall_state_ivme()
+
+    def fall_state_ivme(self):
+        """Dusme durumu. Yercekimi robotun dikey ekseninde (z) ise robot diktir.
+        v3 olcumu: sadece x/y'ye bakmak, robot capraz yattiginda (x ve y ikisi de 7'nin altinda)
+        'ayakta' yanilgisina yol aciyordu. Artik z ekseni ve histerezis kullaniliyor:
+        dusmus kabul edilen robot ancak gercekten dik olunca (egim < ~30 derece) 'kalkti' sayilir."""
         if len(self.acc_x) < self.acc_x.maxlen:
             return None
-        x = sum(self.acc_x) / len(self.acc_x)
-        y = sum(self.acc_y) / len(self.acc_y)
-        if x < -7:
-            return 'front'
-        if x > 7:
-            return 'back'
-        if y < -7:
-            return 'side_right'
-        if y > 7:
-            return 'side_left'
-        return None
+        x, y, z = self.egim()
+        if self.yerde:
+            if abs(z) > self.DIK_ESIK:
+                return None
+        elif abs(z) > self.DUSUK_ESIK and abs(x) < 7 and abs(y) < 7:
+            return None
+        if abs(x) >= abs(y):
+            return 'front' if x < 0 else 'back'
+        return 'side_right' if y < 0 else 'side_left'
+
+    def yere_oturdu_mu(self):
+        """Robot yere tam yatti mi? (dusus surerken kalkma hareketine baslamak bosa gider)"""
+        if self.ben is not None:
+            return self.govde_ekseni()[0] < 0.35
+        return abs(self.egim()[2]) < 3.5
 
     def get_up(self, state):
         self.kol_modu = None
-        if state == 'front':
-            self.play_to_end('GetUpFront')
-            self.play_to_end('Stand')
-        elif state == 'back':
-            self.play_to_end('GetUpBack')
-            self.play_to_end('Stand')
+        # v5 olcumu: dusus egim ~55 derecedeyken algilaniyor; kalkma hareketi robot daha yere
+        # varmadan basliyor ve cogu zaman bosa gidip ikinci deneme gerekiyordu (5 sn kayip).
+        # Once robotun yere yerlesmesini bekle (en fazla 1 sn), sonra yonu yeniden belirle.
+        bas = self.getTime()
+        while self.getTime() - bas < 1.0 and not self.yere_oturdu_mu():
+            self.wait(0.05)
+        yeni = self.fall_state()
+        if yeni is None:
+            return
+        state = yeni
+        if self.ben is not None:
+            yari_kalkmis = self.govde_ekseni()[0] > self.DUSUK_COS
         else:
-            # Yan yattiysa her denemede farkli bir yol: omuzla it -> kalkma hareketi -> diger omuz
-            self.yan_deneme += 1
-            secenek = self.yan_deneme % 3
-            if secenek == 1:
-                if state == 'side_right':
-                    self.r_shoulder.setPosition(-1.3)
-                else:
-                    self.l_shoulder.setPosition(1.3)
-                self.wait(1.5)
-            elif secenek == 2:
-                self.play_to_end('GetUpFront')
+            yari_kalkmis = abs(self.egim()[2]) > self.DUSUK_ESIK
+        if yari_kalkmis and self.toparlanma_sayaci < 2:
+            # Yari kalkmis/egik: bastan kalkma hareketi yerine bacaklari toparla (en fazla 2 kez ust uste)
+            self.toparlanma_sayaci += 1
+            self.kalkma_kaydi('toparlan', state)
+            self.play_to_end('Stand')
+            self.wait(0.3)
+            return
+        self.toparlanma_sayaci = 0
+        if state == 'back':
+            self.sirt_deneme += 1
+        yuvarlan = state == 'back' and self.sirt_deneme % 3 == 0
+        self.kalkma_kaydi('sirttan_yuvarlan' if yuvarlan else 'kalkma_hareketi', state)
+        if state == 'front':
+            # v6 olcumu: yuzustu kalkma ilk denemede hep basarisiz. Kollar onde (yatay) oldugu icin
+            # robot dusunce kollarinin ustune 'sinav pozisyonunda' kaliyor ve hareket bu pozdan calismiyor.
+            # Once kollari govdenin yanina indir, robot yere duz yatsin, sonra kalk.
+            self.l_pitch.setPosition(1.5)
+            self.r_pitch.setPosition(1.5)
+            self.l_shoulder.setPosition(0.1)
+            self.r_shoulder.setPosition(-0.1)
+            self.wait(0.6)
+            self.play_to_end('GetUpFront')     # hareket zaten ayakta durma pozunda bitiyor
+            self.wait(0.4)                      # oturmasini bekle, sonra dikligi yeniden olc
+        elif state == 'back':
+            if yuvarlan:
+                # Sirtustu kalkma ust uste basarisiz: yana yuvarlanip baska bir yoldan dene
+                self.l_pitch.setPosition(-1.2)
+                self.r_pitch.setPosition(-1.2)
+                self.l_shoulder.setPosition(1.3)
+                self.wait(1.2)
             else:
-                if state == 'side_right':
-                    self.l_shoulder.setPosition(1.3)
-                else:
-                    self.r_shoulder.setPosition(-1.3)
-                self.wait(1.5)
+                self.play_to_end('GetUpBack')
+                self.wait(0.4)
+        else:
+            # Yan yattiysa yuzustu/sirtustu donmek icin her denemede farkli bir yol dener
+            self.yan_deneme += 1
+            secenek = self.yan_deneme % 4
+            alttaki_omuz, alttaki_deger = (self.r_shoulder, -1.3) if state == 'side_right' else (self.l_shoulder, 1.3)
+            ustteki_omuz, ustteki_deger = (self.l_shoulder, 1.3) if state == 'side_right' else (self.r_shoulder, -1.3)
+            if secenek == 1:                   # alttaki kolla yere bastirip yuvarlan
+                alttaki_omuz.setPosition(alttaki_deger)
+                self.wait(1.2)
+            elif secenek == 2:                 # kalkma hareketi (kollari ve bacaklari oynatarak yuvarlar)
+                self.play_to_end('GetUpFront')
+            elif secenek == 3:                 # ustteki kolu one savurup yuzustu devril
+                ustteki_omuz.setPosition(0.0)
+                self.l_pitch.setPosition(-1.2)
+                self.r_pitch.setPosition(-1.2)
+                alttaki_omuz.setPosition(alttaki_deger)
+                self.wait(1.2)
+            else:                              # diger omuzla dene
+                ustteki_omuz.setPosition(ustteki_deger)
+                self.wait(1.2)
 
     # ================= algilama: KONUM modu =================
     def _yon(self, hedef):
@@ -239,14 +374,22 @@ class Guresci(Supervisor):
         if mod == self.kol_modu:
             return
         self.kol_modu = mod
-        pitch = 0.45 if mod == 'it' else 1.3      # 'it': kollar onde
-        self.l_pitch.setPosition(pitch)
-        self.r_pitch.setPosition(pitch)
-        self.l_shoulder.setPosition(0.15)
-        self.r_shoulder.setPosition(-0.15)
+        # Yuruyus kontrolcusu kollar onde/yatay (0) iken dengelenecek sekilde ayarli. Kollari asagi
+        # indirmek agirlik merkezini geri kaydirip robotu sirtustu devirir (v2 olcumunde gorulen hata).
+        self.l_pitch.setPosition(0.0)
+        self.r_pitch.setPosition(0.0)
+        self.l_shoulder.setPosition(0.0)
+        self.r_shoulder.setPosition(0.0)
+
+    def adim_boyunu_ayarla(self, oran):
+        oran = max(0.0, min(1.0, oran))
+        if self.adim_boyu is None or abs(oran - self.adim_boyu) > 0.02:
+            self.adim_boyu = oran
+            self.gait.gait_generator.set_step_amplitude(oran)
 
     def yerinde_don(self, yon):
         """yon > 0: sola, < 0: saga don."""
+        self.donus_orani = 1.0
         self.gait.command_to_motors(desired_radius=-0.05 if yon > 0 else 0.05, heading_angle=0)
 
     def yuru(self, hedef_aci, heading=0.0):
@@ -257,12 +400,35 @@ class Guresci(Supervisor):
             return
         n = max(-1.0, min(1.0, -hedef_aci / 60.0))   # + : saga donmesi gerek
         yaricap = None if abs(n) < 0.03 else self.MIN_YARICAP / n
+        self.donus_orani = abs(n)
+        if self.adim_boyu is not None and self.adim_boyu > 0:
+            # keskin kavislerde adimi kisalt (v4 olcumu: tam adimla keskin donuste sirtustu dusme)
+            self.gait.gait_generator.set_step_amplitude(self.adim_boyu * (1.0 - self.DONUS_ADIM_AZALTMA * abs(n)))
         self.gait.command_to_motors(desired_radius=yaricap, heading_angle=heading)
 
-    def uygula(self, taktik, aci, mesafe, merkez_aci):
-        self.kollari_ayarla('it' if (taktik == 'push' or mesafe < YAKIN) else 'normal')
+    def uygula(self, taktik, aci, mesafe, merkez_aci, kesif_aci=None):
+        self.kollari_ayarla('notr')
+        t = self.getTime()
+        if t < self.dengelenme_bitis:
+            # Kalktiktan hemen sonra: once 0.4 sn hareketsiz dur, sonra yerinde adimlayarak dengeyi bul
+            if t < self.dengelenme_bitis - self.DENGELENME_SN + 0.4:
+                return
+            self.adim_boyunu_ayarla(0.0)
+            self.gait.command_to_motors(desired_radius=None, heading_angle=0)
+            return
+        hedef_adim = self.YAKIN_ADIM if mesafe < 0.5 else 1.0
+        rampa = 0.3 + (t - self.dengelenme_bitis) / 1.0       # dengelenmeden sonra 1 sn'de tam adima cik
+        self.adim_boyunu_ayarla(min(hedef_adim, rampa))
         ofset = 35.0 * max(0.0, min(1.0, (mesafe - 0.3) / 0.7))
-        if taktik in ('charge', 'push'):
+        if taktik == 'explore':
+            if self.geri_cekil:
+                # v5/v6 olcumu: yerdeki rakibin yanindan donup gecerken ona takilip dusme.
+                # Rakibe bakarak, donmeden, kisa adimlarla geri geri uzaklas.
+                self.adim_boyunu_ayarla(min(self.adim_boyu or 0.5, 0.5))
+                self.yuru(aci, heading=math.pi)
+            else:
+                self.yuru(kesif_aci if kesif_aci is not None else (merkez_aci or 0.0))
+        elif taktik in ('charge', 'push'):
             self.yuru(aci)
         elif taktik == 'flank left':
             self.yuru(aci + ofset)
@@ -283,13 +449,38 @@ class Guresci(Supervisor):
             self.yerinde_don(-1 if self.son_yon > 0 else 1)
 
     # ================= strateji =================
-    def taktik_sec(self, aci, mesafe, bolge, gorunur):
+    def taktik_sec(self, aci, mesafe, bolge, gorunur, rakip_yerde=False):
         if not gorunur:
             return 'search', 'ARAMA'
         if self.beyin is not None:
-            metin = durum_metni(aci, mesafe, self.tarz, bolge)
+            metin = durum_metni(aci, mesafe, self.tarz, bolge, rakip_yerde)
             return self.beyin.sec(metin, ornekle=(self.tarz == 'kacak')), 'LLM'
-        return kural_taktigi(aci, mesafe, self.tarz, bolge), 'KURAL'
+        return kural_taktigi(aci, mesafe, self.tarz, bolge, rakip_yerde), 'KURAL'
+
+    # ================= alan puani (kesif) =================
+    def kutuyu_guncelle(self, p):
+        if abs(p[0]) >= 1 or abs(p[1]) >= 1:
+            return
+        if self.kutu_min is None:
+            self.kutu_min, self.kutu_max = [p[0], p[1]], [p[0], p[1]]
+        for j in range(2):
+            self.kutu_min[j] = min(self.kutu_min[j], p[j])
+            self.kutu_max[j] = max(self.kutu_max[j], p[j])
+
+    def kesif_hedefi_sec(self, p, rakip_p):
+        """Gezilen alani en cok buyutecek, rakipten uzak ve yakin bir kose/kenar noktasi sec."""
+        mevcut = math.hypot(self.kutu_max[0] - self.kutu_min[0], self.kutu_max[1] - self.kutu_min[1])
+        en_iyi, en_iyi_skor = None, -1e9
+        for c in self.KESIF_NOKTALARI:
+            dx = max(self.kutu_max[0], c[0]) - min(self.kutu_min[0], c[0])
+            dy = max(self.kutu_max[1], c[1]) - min(self.kutu_min[1], c[1])
+            kazanc = math.hypot(dx, dy) - mevcut
+            risk = 3.0 * max(0.0, 0.5 - math.hypot(c[0] - rakip_p[0], c[1] - rakip_p[1]))
+            yol = 0.2 * math.hypot(c[0] - p[0], c[1] - p[1])
+            skor = kazanc - risk - yol
+            if skor > en_iyi_skor:
+                en_iyi, en_iyi_skor = c, skor
+        return en_iyi
 
     def log(self, kaynak, aci, mesafe, bolge, taktik):
         t = self.getTime()
@@ -301,20 +492,62 @@ class Guresci(Supervisor):
         else:
             print('[%s] rakip %+.0f derece, %.2f m | ring: %s -> %s' % (kaynak, aci, mesafe, bolge, taktik))
 
+    # ================= olay kaydi =================
+    def olay(self, tur, **veri):
+        veri.update(olay=tur, robot=self.isim, t=round(self.getTime(), 2), mac=self.mac_id)
+        try:
+            os.makedirs(os.path.dirname(self.log_dosyasi), exist_ok=True)
+            with open(self.log_dosyasi, 'a', encoding='utf-8') as f:
+                f.write(json.dumps(veri, ensure_ascii=False) + '\n')
+        except OSError:
+            pass
+
+    def kalkma_kaydi(self, yontem, state):
+        x, y, z = self.egim() if self.acc_x else (0, 0, 0)
+        veri = dict(yontem=yontem, tip=state, ivme=[round(x, 1), round(y, 1), round(z, 1)])
+        if self.ben is not None:
+            veri['govde'] = [round(v, 2) for v in self.govde_ekseni()]
+        self.olay('kalkma_denemesi', **veri)
+
+    def ozet_yaz(self):
+        llm_ms = round(1000 * sum(self.llm_sureleri) / len(self.llm_sureleri), 1) if self.llm_sureleri else None
+        self.olay('ozet', taktik_sn={k: round(v, 1) for k, v in self.taktik_sureleri.items()}, llm_ms=llm_ms)
+        self.taktik_sureleri = {}
+        self.llm_sureleri = []
+
     # ================= ana dongu =================
     def run(self):
         print('BASLADI | mod:', 'KONUM' if self.konum_modu else 'KAMERA', '| tarz:', self.tarz,
               '| beyin:', 'LLM' if self.beyin is not None else 'KURAL')
+        self.olay('basla', mod='KONUM' if self.konum_modu else 'KAMERA', tarz=self.tarz,
+                  beyin='LLM' if self.beyin is not None else 'KURAL')
         sayac = 0
         while self.step(self.time_step) != -1:
             # 1) Refleks: dustuysek kalk
             self.update_acc()
             state = self.fall_state()
             if state is not None:
+                self.yerde = True
                 print('Dustum (' + state + '), kalkiyorum...')
+                if self.dusme_zamani is None:
+                    self.dusme_zamani = self.getTime()
+                    aci0, mesafe0 = self.son_aci_mesafe
+                    self.olay('dusme', tip=state, taktik=self.taktik, adim=self.adim_boyu,
+                              donus=round(self.donus_orani, 2),
+                              rakip_aci=None if aci0 is None else round(aci0),
+                              rakip_mesafe=None if mesafe0 is None else round(mesafe0, 2))
                 self.get_up(state)
                 continue
             self.yan_deneme = 0
+            self.yerde = False
+            self.toparlanma_sayaci = 0
+            self.sirt_deneme = 0
+            if self.dusme_zamani is not None:
+                self.olay('kalkti', sure=round(self.getTime() - self.dusme_zamani, 1))
+                self.dusme_zamani = None
+                self.denge_sensorunu_sifirla()
+                self.dengelenme_bitis = self.getTime() + self.DENGELENME_SN
+                self.kol_modu = None
 
             t = self.getTime()
             self.gait.update_theta()          # yuruyus kontrolcusu her adimda guncellenmeli
@@ -323,15 +556,30 @@ class Guresci(Supervisor):
 
             # 2) Algila
             merkez_aci = None
+            kesif_aci = None
+            rakip_yerde = False
+            self.geri_cekil = False
             if self.konum_modu:
-                aci, mesafe = self._yon(self.rakip_node.getPosition())
+                rakip_p = self.rakip_node.getPosition()
+                aci, mesafe = self._yon(rakip_p)
                 merkez_aci, _ = self._yon((0.0, 0.0))
                 p = self.ben.getPosition()
+                self.kutuyu_guncelle(p)
+                if self.rakip_kafa is not None:
+                    rakip_yerde = self.rakip_kafa.getPosition()[2] < 0.45     # hakemin nakavt olcutu
+                if rakip_yerde and self.kutu_min is not None:
+                    if (self.kesif_hedef is None or t - self.kesif_secim_zamani > 3.0 or
+                            math.hypot(p[0] - self.kesif_hedef[0], p[1] - self.kesif_hedef[1]) < 0.15):
+                        self.kesif_hedef = self.kesif_hedefi_sec(p, rakip_p)
+                        self.kesif_secim_zamani = t
+                    kesif_aci, _ = self._yon(self.kesif_hedef)
+                    self.geri_cekil = mesafe < 0.55
                 m = max(abs(p[0]), abs(p[1]))
                 bolge = ring_bolgesi(m)
                 gorunur = True
                 if m > self.KENAR_M and abs(merkez_aci) > 60 and t >= self.merkeze_kadar:
                     print('KENAR! ortaya donuyorum')
+                    self.olay('kenar', m=round(m, 2))
                     self.merkeze_kadar = t + 1.5
             else:
                 sayac += 1
@@ -354,15 +602,28 @@ class Guresci(Supervisor):
                     self.kenar_sayac = self.kenar_sayac + 1 if kenar > self.KENAR_KAMERA else 0
                 if self.kenar_sayac >= 2 and t >= self.merkeze_kadar and mesafe > YAKIN:
                     print('KENAR! (%.2f) ortaya donuyorum' % kenar)
+                    self.olay('kenar', oran=round(kenar, 2))
                     self.merkeze_kadar = t + 2.5
                     self.kenar_sayac = 0
 
             # 3) Strateji: taktigi belli araliklarla yeniden sec
+            self.son_aci_mesafe = (aci, mesafe)
             if t - self.son_karar >= self.KARAR_ARALIGI:
                 self.son_karar = t
-                self.taktik, kaynak = self.taktik_sec(aci, mesafe, bolge, gorunur)
+                bas = zaman.perf_counter()
+                onceki = self.taktik
+                self.taktik, kaynak = self.taktik_sec(aci, mesafe, bolge, gorunur, rakip_yerde)
+                if self.taktik != onceki:
+                    self.olay('karar', taktik=self.taktik, kaynak=kaynak, bolge=bolge, rakip_yerde=rakip_yerde,
+                              aci=None if aci is None else round(aci), mesafe=round(mesafe, 2))
+                if kaynak == 'LLM':
+                    self.llm_sureleri.append(zaman.perf_counter() - bas)
                 self.log(kaynak, aci, mesafe, bolge, self.taktik)
 
             # 4) Hareket: refleks taktigi ezer
             taktik = 'go center' if t < self.merkeze_kadar else self.taktik
-            self.uygula(taktik, aci if aci is not None else 0.0, mesafe, merkez_aci)
+            self.taktik_sureleri[taktik] = self.taktik_sureleri.get(taktik, 0.0) + self.time_step / 1000.0
+            if t - self.son_ozet >= 10.0:
+                self.son_ozet = t
+                self.ozet_yaz()
+            self.uygula(taktik, aci if aci is not None else 0.0, mesafe, merkez_aci, kesif_aci)

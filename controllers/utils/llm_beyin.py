@@ -19,9 +19,10 @@ EYLEMLER = [
     'dodge left',    # rakibe bakarak sola yan adim (kac)
     'dodge right',   # rakibe bakarak saga yan adim
     'go center',     # ring ortasina don (kenardan uzaklas)
+    'explore',       # rakip yerdeyken ringde gez, alan puanini buyut
 ]
 AYIRAC = ' tactic:'
-TAKTIK_SURUMU = 'taktik-v1'      # egitilmis modelin bu taktik listesiyle egitildigini gosterir
+TAKTIK_SURUMU = 'taktik-v2'      # egitilmis modelin bu taktik listesiyle egitildigini gosterir
 
 VARSAYILAN_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', '..', 'models', 'babylm-gures')
@@ -66,9 +67,10 @@ def ring_bolgesi(m):
     return 'edge'
 
 
-def durum_metni(aci, mesafe, tarz, bolge):
+def durum_metni(aci, mesafe, tarz, bolge, rakip_yerde=False):
     """Robotun durumunu modelin okuyacagi cumleye cevirir.
-    aci > 0: rakip solda, < 0: sagda (derece). bolge: 'center' | 'middle' | 'edge'."""
+    aci > 0: rakip solda, < 0: sagda (derece). bolge: 'center' | 'middle' | 'edge'.
+    rakip_yerde: rakip dusmus mu."""
     stil = 'aggressive' if tarz == 'saldirgan' else 'evasive'
     a = int(round(aci / 10.0)) * 10
     if a == 0:
@@ -77,7 +79,8 @@ def durum_metni(aci, mesafe, tarz, bolge):
         yon = 'left %d deg' % a
     else:
         yon = 'right %d deg' % (-a)
-    return 'wrestler style: %s. ring: %s. opponent: %s, %.1f m.%s' % (stil, bolge, yon, mesafe, AYIRAC)
+    durum = 'down, ' if rakip_yerde else ''
+    return 'wrestler style: %s. ring: %s. opponent: %s%s, %.1f m.%s' % (stil, bolge, durum, yon, mesafe, AYIRAC)
 
 
 def tokenizer_yukle(klasor):

@@ -1,0 +1,32 @@
+MAC SERISI OZETI  (etiket: v4_1217_1645)  -  tamamlanan mac: 5
+
+Sonuclar: kirmizi nakavt ile: 5
+
+#    mac                        kazanan   neden   cov_K  cov_M  yerde_K yerde_M   disK    disM  
+1    mac_v4_1217_1645_01        kirmizi   nakavt  0.96   0.94   1.3     10.0      0.0     0.0   
+2    mac_v4_1217_1645_02        kirmizi   nakavt  0.96   0.94   1.3     10.0      0.0     0.0   
+3    mac_v4_1217_1645_03        kirmizi   nakavt  0.96   0.94   1.3     10.0      0.0     0.0   
+4    mac_v4_1217_1645_04        kirmizi   nakavt  0.96   0.94   1.3     10.0      0.0     0.0   
+5    mac_v4_1217_1645_05        kirmizi   nakavt  0.96   0.94   1.3     10.0      0.0     0.0   
+
+--- KIRMIZI (participant) ---
+  mac basina dusme       : 1.0  (toplam 5)
+  ortalama kalkma suresi : - sn  (en uzun - sn)
+  hic kalkamadigi dusme  : 5
+  yanlis "kalkti" tespiti: 0   (kafa hala yerdeyken)
+  kalkinca 2 sn icinde tekrar dusme: 0
+  mac basina kenar kacisi: 0.0
+  dusme tipleri          : {'back': 5}
+  dusmeden onceki taktik : {'explore': 5}
+  taktik dagilimi (%)    : 
+
+--- MAVI (opponent) ---
+  mac basina dusme       : 1.0  (toplam 5)
+  ortalama kalkma suresi : - sn  (en uzun - sn)
+  hic kalkamadigi dusme  : 5
+  yanlis "kalkti" tespiti: 0   (kafa hala yerdeyken)
+  kalkinca 2 sn icinde tekrar dusme: 0
+  mac basina kenar kacisi: 0.0
+  dusme tipleri          : {'back': 5}
+  dusmeden onceki taktik : {'flank left': 5}
+  taktik dagilimi (%)    : 

@@ -25,8 +25,9 @@ def ornek():
     d = random.choice([random.uniform(0.1, 0.8), random.uniform(0.1, 2.5)])
     a10 = int(round(aci / 10.0)) * 10          # modelin gordugu yuvarlanmis degerlerle etiketle
     d1 = round(d, 1)
-    metin = durum_metni(a10, d1, tarz, bolge)
-    return metin + ' ' + kural_taktigi(a10, d1, tarz, bolge) + '.'
+    yerde = random.random() < 0.15
+    metin = durum_metni(a10, d1, tarz, bolge, yerde)
+    return metin + ' ' + kural_taktigi(a10, d1, tarz, bolge, yerde) + '.'
 
 
 if __name__ == '__main__':

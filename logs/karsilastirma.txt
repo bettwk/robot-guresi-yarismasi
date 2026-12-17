@@ -1,0 +1,16 @@
+seri            mac  sure_sn  dusme/dk  kalkma%  kalk_sn  hayalet   tekrar  kazanan    tip: kalkti/dusme
+--------------------------------------------------------------------------------------------------------
+v2_1217_1550      5       37      4.38       63      8.8        4       11  K 4 - M 1  back 8/14, front 8/9, side_left 0/3, side_right 1/1
+v3_1217_1603      5       43      5.79       80      5.2       12       21  K 4 - M 1  back 14/20, front 3/3, side_left 12/14, side_right 4/4
+v4_1217_1645      5       14      4.41        0      0.0        0        0  K 5 - M 0  back 0/10
+v5_1217_1653      5       66      3.16       77      7.9        0        3  K 2 - M 3  back 15/18, front 4/6, side_left 6/7, side_right 2/4
+v6_1217_1710      5       62      3.09       84      7.4        0        3  K 1 - M 4  back 17/17, front 1/4, side_left 6/7, side_right 3/4
+v7_1217_1728      5       79      3.51       85      7.8        0        3  K 2 - M 3  back 18/18, front 8/10, side_left 8/11, side_right 5/7
+v8_1217_1746      5       26      2.97       38      7.1        1        1  K 2 - M 3  back 1/3, front 1/3, side_left 1/4, side_right 2/3
+
+sure_sn  : ortalama mac suresi (mac nakavtla erken bitebilir, en fazla 180 sn)
+dusme/dk : robot basina dakikadaki dusme sayisi
+kalkma%  : dusmelerin kacinda robot kendi basina ayaga kalkti (mac sonu dusmeleri dahil)
+kalk_sn  : basarili kalkislarin ortalama suresi
+hayalet  : kafa hala yerdeyken "kalktim" sanma (iki robot toplami)
+tekrar   : kalktiktan sonra 2 sn icinde yeniden dusme (iki robot toplami)
