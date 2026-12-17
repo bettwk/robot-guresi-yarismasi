@@ -1,0 +1,8 @@
+# Robot kontrolcusu (Webots R2023b ile)
+numpy
+scipy
+ahrs
+torch
+transformers
+# Sadece hazir rakiplere karsi testlerde (Cyberbotics ornek robotlarinin kamera kodu)
+opencv-python
