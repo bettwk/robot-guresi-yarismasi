@@ -129,6 +129,8 @@ Robotların ne kadar iyi güreştiğini gözle değil ölçerek değerlendirmek 
 - **Toplu maç** ([`mac_testi.bat`](mac_testi.bat)): Webots'u görüntüsüz ve hızlı modda art arda N kez çalıştırır, sonra [`test_araclari/analiz.py`](test_araclari/analiz.py) seriyi özetler (`logs/ozet_*.txt`).
 - **Karşılaştırma** ([`test_araclari/karsilastir.py`](test_araclari/karsilastir.py)): Bütün serileri tek tabloda karşılaştırır (`logs/karsilastirma.txt`).
 
+- **Birim testleri** ([`tests/test_gures.py`](tests/test_gures.py), 20 test, Webots ve torch gerekmez): durum cümlesi biçimi, öğretmen kuralları, LLM'in taktik seçimi ve önbelleği (sahte modelle), eğitim ve doğrulama kümelerinin ayrık olması, resmî dünyanın orijinal olması, LLM–kural maç eşleştirmesi. Çalıştırma: `python -m unittest discover -s tests -v` → `Ran 20 tests ... OK`.
+
 Kalkma tespiti hakemin kafa ölçümüyle çapraz kontrol edilir. Robot "kalktım" dediği halde kafası hâlâ yerdeyse bu bir **hayalet kalkış** sayılır.
 
 ## 6. Test sonuçları
@@ -226,7 +228,7 @@ Tek farklı maç (Fatima, KONUM, 2. maç): 4.5. saniyede rakip tam 0.6 m sınır
 **Gereksinimler:** Webots **R2023b**, Python 3, ve şu kütüphaneler:
 
 ```
-python -m pip install torch transformers ahrs scipy numpy
+python -m pip install -r requirements.txt
 ```
 
 **Maçı izlemek için:**
@@ -264,7 +266,9 @@ test_araclari/
   karsilastir.py               Kendi serilerimizin karşılaştırması
   rakip_testi.ps1              Hazır rakiplere karşı toplu maç (rakip_testi.bat bunu başlatır)
   rakip_analiz.py              Hazır rakip testinin özeti
-docs/                          Tarayıcıda izlenebilir maç kaydı (GitHub Pages)
+docs/                          Tarayıcıda izlenebilir maç kayıtları (GitHub Pages)
+tests/test_gures.py            Birim testleri
+requirements.txt               Python bağımlılıkları
 logs/                          Maç kayıtları, seri özetleri, karşılaştırma tablosu
 worlds/
   wrestling_llm.wbt            Gösterim dünyası (resmî hakem, kamera modu)
