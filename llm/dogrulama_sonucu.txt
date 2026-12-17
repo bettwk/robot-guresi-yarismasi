@@ -1,0 +1,40 @@
+LLM DOGRULAMASI - egitimde hic gecmeyen durumlar
+============================================================
+Durum uzayi: 11100 farkli durum cumlesi; egitim verisinde gecen: 4785; hic gecmeyen: 6315
+Ogretmenin deterministik oldugu gorulmemis durumlardan rastgele 500 tanesi secildi (tohum 2026):
+400 rakip ayakta + 100 rakip yerde.
+llm/val.txt: 600 satirdan egitimde aynen gecen: 0  (ilk surumde 467/600 idi; veri_uret.py artik
+dogrulama kumesini egitimde gecen durumlari disarida birakarak uretir)
+
+SONUC: 500 / 500 dogru  ->  dogruluk %100.0   (karar basina 224 ms)
+
+Taktik basina (ogretmenin secimi -> modelin isabeti):
+  charge       108 / 108
+  flank left    59 /  59
+  flank right   74 /  74
+  push          29 /  29
+  go center    130 / 130
+  explore      100 / 100
+
+Ogretmenin rastgele sectigi durumlar (kacak tarz, 0.4-0.6 m; ogretmen: push %60, dodge left %20,
+dodge right %20). Modelin 33 gorulmemis durumdaki ortalama olasiliklari:
+  push %73  dodge left %8  dodge right %19
+
+MODELIN KARARLARI - egitimde hic gecmeyen durumlar (en olasi 3 taktik; en yuksegi secilir)
+------------------------------------------------------------
+wrestler style: aggressive. ring: center. opponent: left 120 deg, 1.5 m. tactic:
+    -> charge %100.0, flank left %0.0, go center %0.0   | ogretmen: charge
+wrestler style: evasive. ring: center. opponent: left 170 deg, 2.4 m. tactic:
+    -> flank left %100.0, flank right %0.0, go center %0.0   | ogretmen: flank left
+wrestler style: evasive. ring: center. opponent: right 170 deg, 1.0 m. tactic:
+    -> flank right %100.0, go center %0.0, charge %0.0   | ogretmen: flank right
+wrestler style: aggressive. ring: center. opponent: left 90 deg, 0.2 m. tactic:
+    -> push %100.0, dodge right %0.0, charge %0.0   | ogretmen: push
+wrestler style: evasive. ring: edge. opponent: left 130 deg, 1.7 m. tactic:
+    -> go center %100.0, flank left %0.0, charge %0.0   | ogretmen: go center
+wrestler style: evasive. ring: center. opponent: down, right 30 deg, 0.6 m. tactic:
+    -> explore %100.0, push %0.0, dodge right %0.0   | ogretmen: explore
+wrestler style: evasive. ring: edge. opponent: right 180 deg, 0.6 m. tactic:
+    -> push %69.5, dodge right %22.3, dodge left %8.2   | ogretmen: rastgele (push %60, dodge %40)
+wrestler style: evasive. ring: edge. opponent: right 180 deg, 0.5 m. tactic:
+    -> push %67.2, dodge right %24.0, dodge left %8.8   | ogretmen: rastgele (push %60, dodge %40)

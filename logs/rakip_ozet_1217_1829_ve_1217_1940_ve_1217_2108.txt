@@ -1,0 +1,67 @@
+HAZIR RAKIPLERE KARSI (biz kirmizi, LLM)  seri: 1217_1829 + 1217_1940 + 1217_2108
+
+beyin mod     rakip    mac   kazandik                      sn    dus    kalk   kalk_sn   arama   llm_onbellek
+-------------------------------------------------------------------------------------------------------------
+LLM   KONUM   alice      2   2/2  (nakavt 2, alan 0)      24      2     0/2       -      0%   %10
+LLM   KONUM   bob        2   2/2  (nakavt 2, alan 0)      23      2     2/2     7.9      0%   %6
+LLM   KONUM   charlie    2   1/2  (nakavt 1, alan 0)      17      2     1/2     5.3      0%   %13
+LLM   KONUM   david      2   0/2  (nakavt 0, alan 0)      26      4     2/4     5.3      0%   %14
+LLM   KONUM   eve        2   2/2  (nakavt 2, alan 0)      20      1     1/1     5.3      0%   %10
+LLM   KONUM   fatima     2   1/2  (nakavt 1, alan 0)      78      7     6/7     8.7      0%   %26
+LLM   KAMERA  alice      1   0/1  (nakavt 0, alan 0)      20      1     0/1       -      0%   -
+LLM   KAMERA  bob        1   1/1  (nakavt 1, alan 0)      21      1     1/1     5.3      2%   %16
+LLM   KAMERA  charlie    1   1/1  (nakavt 1, alan 0)      20      2     1/2     5.3      0%   %33
+LLM   KAMERA  david      1   1/1  (nakavt 1, alan 0)      41      2     1/2    15.8      1%   %35
+LLM   KAMERA  eve        1   1/1  (nakavt 1, alan 0)      22      1     1/1     5.3      5%   %48
+LLM   KAMERA  fatima     1   1/1  (nakavt 1, alan 0)      37      2     1/2     5.3      4%   %29
+LLM   RESMI   alice      1   1/1  (nakavt 1, alan 0)      31      2     1/2     5.4      0%   %50
+LLM   RESMI   bob        1   1/1  (nakavt 1, alan 0)      36      2     2/2     5.3      7%   %55
+LLM   RESMI   charlie    1   1/1  (nakavt 1, alan 0)      25      1     1/1     5.3     16%   %48
+LLM   RESMI   david      1   0/1  (nakavt 0, alan 0)      43      2     1/2     5.3      8%   %54
+LLM   RESMI   eve        1   1/1  (nakavt 1, alan 0)      38      2     1/2     5.3      0%   %48
+LLM   RESMI   fatima     1   1/1  (nakavt 1, alan 0)      48      3     3/3     7.5      3%   %50
+KURAL KONUM   alice      2   2/2  (nakavt 2, alan 0)      24      2     0/2       -      0%   -
+KURAL KONUM   bob        2   2/2  (nakavt 2, alan 0)      23      2     2/2     7.9      0%   -
+KURAL KONUM   charlie    2   1/2  (nakavt 1, alan 0)      17      2     1/2     5.3      0%   -
+KURAL KONUM   david      2   0/2  (nakavt 0, alan 0)      26      4     2/4     5.3      0%   -
+KURAL KONUM   eve        2   2/2  (nakavt 2, alan 0)      20      1     1/1     5.3      0%   -
+KURAL KONUM   fatima     2   0/2  (nakavt 0, alan 0)      44      3     1/3     5.3      0%   -
+KURAL KAMERA  alice      1   0/1  (nakavt 0, alan 0)      20      1     0/1       -      0%   -
+KURAL KAMERA  bob        1   1/1  (nakavt 1, alan 0)      21      1     1/1     5.3      2%   -
+KURAL KAMERA  charlie    1   1/1  (nakavt 1, alan 0)      20      2     1/2     5.3      0%   -
+KURAL KAMERA  david      1   1/1  (nakavt 1, alan 0)      41      2     1/2    15.8      1%   -
+KURAL KAMERA  eve        1   1/1  (nakavt 1, alan 0)      22      1     1/1     5.3      5%   -
+KURAL KAMERA  fatima     1   1/1  (nakavt 1, alan 0)      37      2     1/2     5.3      4%   -
+
+LLM   KONUM  toplam: 8/12 mac kazanildi
+LLM   KAMERA toplam: 5/6 mac kazanildi
+LLM   RESMI  toplam: 5/6 mac kazanildi
+KURAL KONUM  toplam: 7/12 mac kazanildi
+KURAL KAMERA toplam: 5/6 mac kazanildi
+
+AYNI BASLANGICLA LLM ve KURAL (kirmizinin beyni disinda her sey ayni):
+mac (tohum)                              LLM                    KURAL                  birebir ayni mi
+rakip-kamera-alice_1217_1940_01          mavi nakavt 19.8sn     mavi nakavt 19.8sn     EVET
+rakip-kamera-bob_1217_1940_01            kirmizi nakavt 20.8sn  kirmizi nakavt 20.8sn  EVET
+rakip-kamera-charlie_1217_1940_01        kirmizi nakavt 20.4sn  kirmizi nakavt 20.4sn  EVET
+rakip-kamera-david_1217_1940_01          kirmizi nakavt 40.7sn  kirmizi nakavt 40.7sn  EVET
+rakip-kamera-eve_1217_1940_01            kirmizi nakavt 22.1sn  kirmizi nakavt 22.1sn  EVET
+rakip-kamera-fatima_1217_1940_01         kirmizi nakavt 36.6sn  kirmizi nakavt 36.6sn  EVET
+rakip-konum-alice_1217_1829_01           kirmizi nakavt 17.3sn  kirmizi nakavt 17.3sn  EVET
+rakip-konum-alice_1217_1829_02           kirmizi nakavt 31.3sn  kirmizi nakavt 31.3sn  EVET
+rakip-konum-bob_1217_1829_01             kirmizi nakavt 24.8sn  kirmizi nakavt 24.8sn  EVET
+rakip-konum-bob_1217_1829_02             kirmizi nakavt 20.6sn  kirmizi nakavt 20.6sn  EVET
+rakip-konum-charlie_1217_1829_01         kirmizi nakavt 18.9sn  kirmizi nakavt 18.9sn  EVET
+rakip-konum-charlie_1217_1829_02         mavi nakavt 15.8sn     mavi nakavt 15.8sn     EVET
+rakip-konum-david_1217_1829_01           mavi nakavt 25.9sn     mavi nakavt 25.9sn     EVET
+rakip-konum-david_1217_1829_02           mavi nakavt 26.6sn     mavi nakavt 26.6sn     EVET
+rakip-konum-eve_1217_1829_01             kirmizi nakavt 18.9sn  kirmizi nakavt 18.9sn  EVET
+rakip-konum-eve_1217_1829_02             kirmizi nakavt 20.6sn  kirmizi nakavt 20.6sn  EVET
+rakip-konum-fatima_1217_1829_01          mavi nakavt 31.9sn     mavi nakavt 31.9sn     EVET
+rakip-konum-fatima_1217_1829_02          kirmizi nakavt 124.8sn mavi nakavt 55.8sn     hayir
+17/18 mac birebir ayni (kazanan, sure ve alan puani)
+
+sn          : ortalama mac suresi
+dus / kalk  : bizim robotun dusme sayisi / kendi basina kalktigi dusme
+arama       : rakibi goremeyip aradigi surenin orani
+llm_onbellek: LLM kararlarinin onbellekten (yeniden hesaplamadan) gelen orani

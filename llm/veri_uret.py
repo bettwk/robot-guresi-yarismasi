@@ -1,6 +1,11 @@
 """Egitim verisi uretici: kurallara dayali 'ogretmen' gurescinin TAKTIK kararlarini
 (durum cumlesi -> taktik) metin olarak kaydeder. Model bu ornekleri taklit etmeyi ogrenir.
 
+Dogrulama kumesi egitim kumesinden AYRIKTIR: egitimde gecen bir durum cumlesi dogrulamaya alinmaz.
+(Ilk surumde iki kume ayni ureticiden ayrica cekiliyordu; durum uzayi kucuk oldugu icin dogrulama
+satirlarinin 467/600'u egitimde aynen vardi ve olculen dogruluk yaniltici yuksekti.)
+Egitim kumesi ilk surumle birebir aynidir (ayni tohum, ayni sira), egitilmis model gecerlidir.
+
 Kullanim:  python veri_uret.py   ->  llm/train.txt ve llm/val.txt olusur
 """
 
@@ -10,7 +15,7 @@ import sys
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(BURASI, '..', 'controllers', 'utils'))
-from llm_beyin import durum_metni  # noqa: E402
+from llm_beyin import AYIRAC, durum_metni  # noqa: E402
 from taktik_kurallari import kural_taktigi  # noqa: E402
 
 
@@ -32,10 +37,15 @@ def ornek():
 
 if __name__ == '__main__':
     random.seed(42)
+    egitim = [ornek() for _ in range(12000)]
+    gorulen = {s.rsplit(AYIRAC, 1)[0] for s in egitim}
+    dogrulama = []
+    while len(dogrulama) < 600:
+        s = ornek()
+        if s.rsplit(AYIRAC, 1)[0] not in gorulen:      # egitimde gecen durumu dogrulamaya alma
+            dogrulama.append(s)
     with open(os.path.join(BURASI, 'train.txt'), 'w') as f:
-        for _ in range(12000):
-            f.write(ornek() + '\n')
+        f.write('\n'.join(egitim) + '\n')
     with open(os.path.join(BURASI, 'val.txt'), 'w') as f:
-        for _ in range(600):
-            f.write(ornek() + '\n')
-    print('train.txt ve val.txt yazildi')
+        f.write('\n'.join(dogrulama) + '\n')
+    print('train.txt (%d) ve val.txt (%d, egitimle ortak durum yok) yazildi' % (len(egitim), len(dogrulama)))

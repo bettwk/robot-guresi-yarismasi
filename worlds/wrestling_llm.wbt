@@ -72,7 +72,6 @@ DEF WRESTLER_RED Nao {
   name "participant"
   controller "participant"
   window "competition_description"
-  supervisor TRUE
   selfCollision TRUE
 }
 DEF WRESTLER_BLUE Nao {
@@ -83,7 +82,6 @@ DEF WRESTLER_BLUE Nao {
     0 0.3333 1
   ]
   controller "opponent"
-  supervisor TRUE
   selfCollision TRUE
 }
 WrestlingReferee {

@@ -4,8 +4,10 @@
 #   RESMI modu : resmi yarisma dunyasinin kosullari - kirmizi supervisor degil (kamera), iki robot da
 #                synchronization FALSE (simulasyon kontrolcuyu beklemez), mac gercek zamanli oynanir
 # Her mac icin worlds/ altinda gecici bir dunya uretilir, mac bitince silinir.
-# Istege bagli: -Kayit ile once kendi iki robotumuzun bir macini tarayicida izlenebilir 3B animasyon
-# olarak docs/mac.html dosyasina kaydeder.
+# Istege bagli: -Kayit ile once kendi iki robotumuzun bir macini (kamera modunda) tarayicida izlenebilir
+# 3B animasyon olarak docs/<KayitAdi>.html dosyasina kaydeder.
+# -Beyin KURAL: kirmizi robot LLM'siz, ayni kurallarla oynar (LLM_KULLAN=False ile ayni).
+# -TohumKonum / -TohumDiger: baslangic kaymalari bu serilerin maclariyla AYNI olur (ayni maci tekrar oyna).
 # Kullanim: rakip_testi.bat
 
 param(
@@ -14,6 +16,10 @@ param(
     [int]$KameraTekrar = 1,
     [int]$ResmiTekrar = 1,
     [switch]$Kayit,
+    [string]$KayitAdi = 'mac',
+    [string]$Beyin = 'LLM',
+    [string]$TohumKonum = '',
+    [string]$TohumDiger = '',
     [int]$ZamanAsimiDk = 15
 )
 
@@ -55,15 +61,21 @@ function Mac-Oyna([string]$dunya, [string[]]$ekArgumanlar, [string]$hiz = '--mod
 }
 
 $damga = Get-Date -Format 'MMdd_HHmm'
+if ($Beyin -eq 'KURAL') { $env:GURES_BEYIN = 'KURAL' } else { $env:GURES_BEYIN = '' }
 
 if ($Kayit) {
     Write-Host ("[kayit] Kendi iki robotumuzun maci 3B animasyon olarak kaydediliyor ({0})" -f (Get-Date -Format 'HH:mm:ss'))
     $env:MAC_ID = "kayit_{0}_01" -f $damga
-    $env:RAKIP = 'opponent'; $env:TEST_MODU = 'KONUM'; $env:KAYIT = 'mac'
-    Mac-Oyna $sablon @()
+    $env:RAKIP = 'opponent'; $env:TEST_MODU = 'KAMERA'; $env:KAYIT = $KayitAdi; $env:TOHUM = ''
+    # iki robot da supervisor degil: rakibi kamerayla bulurlar (resmi dunyadaki gibi)
+    $kd = ([System.IO.File]::ReadAllText($sablon)) -replace '(\r?\n)\s*supervisor TRUE', ''
+    [System.IO.File]::WriteAllText($gecici, $kd, (New-Object System.Text.UTF8Encoding $false))
+    $eskiBeyin = $env:GURES_BEYIN; $env:GURES_BEYIN = ''
+    Mac-Oyna $gecici @()
+    $env:GURES_BEYIN = $eskiBeyin
     $env:KAYIT = ''
-    $html = Join-Path $kok 'docs\mac.html'
-    if (Test-Path $html) { Write-Host "  kaydedildi: docs\mac.html" } else { Write-Host "  (animasyon dosyasi olusmadi)" }
+    $html = Join-Path $kok ("docs\{0}.html" -f $KayitAdi)
+    if (Test-Path $html) { Write-Host "  kaydedildi: $html" } else { Write-Host "  (animasyon dosyasi olusmadi)" }
 }
 
 $metin = [System.IO.File]::ReadAllText($sablon)
@@ -90,10 +102,13 @@ foreach ($is in $liste) {
     [System.IO.File]::WriteAllText($gecici, $dunya, (New-Object System.Text.UTF8Encoding $false))   # BOM'suz
     $env:MAC_ID = "rakip-{0}-{1}_{2}_{3:D2}" -f $mod.ToLowerInvariant(), $r, $damga, $i
     $env:RAKIP = "rakip_$r"; $env:TEST_MODU = $mod
-    Write-Host ("[{0}/{1}] {2} modu, rakip {3}, mac {4}  ({5})" -f $n, $liste.Count, $mod, $r, $i, (Get-Date -Format 'HH:mm:ss'))
+    $tohumDamga = if ($mod -eq 'KONUM') { $TohumKonum } else { $TohumDiger }
+    if ($tohumDamga) { $env:TOHUM = "rakip-{0}-{1}_{2}_{3:D2}" -f $mod.ToLowerInvariant(), $r, $tohumDamga, $i } else { $env:TOHUM = '' }
+    Write-Host ("[{0}/{1}] {2} modu, {3}, rakip {4}, mac {5}  ({6})" -f $n, $liste.Count, $mod, $Beyin, $r, $i, (Get-Date -Format 'HH:mm:ss'))
     Mac-Oyna $gecici @('--no-rendering') $hiz
 }
 Remove-Item $gecici -ErrorAction SilentlyContinue
 
 Write-Host ""
-python (Join-Path $PSScriptRoot 'rakip_analiz.py') $damga
+$seriler = @($TohumKonum, $TohumDiger, $damga) | Where-Object { $_ } | Select-Object -Unique
+python (Join-Path $PSScriptRoot 'rakip_analiz.py') @seriler

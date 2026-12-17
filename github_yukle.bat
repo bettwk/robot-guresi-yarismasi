@@ -28,10 +28,10 @@ robocopy "%CD%" "%K%" /E /NFL /NDL /NJH /NJS /NP /XD models yedek_v1 yedek_v2 ye
 if errorlevel 8 goto hata
 pushd "%K%"
 gh auth setup-git >nul 2>nul
-git config user.name "bettwk"
+git config user.name "Rabia Betül Polat"
 git config user.email "bettwk@users.noreply.github.com"
 git add -A
-git commit -m "Hazir rakiplere karsi test, kamera ve resmi dunya duzeltmeleri, LLM onbellegi, tarayicida mac kaydi"
+git commit -m "Hoca geri bildirimi: ayrik dogrulama kumesi, LLM-kural karsilastirmasi, kamera modunda gosterim"
 git push
 if errorlevel 1 (popd & goto hata)
 popd

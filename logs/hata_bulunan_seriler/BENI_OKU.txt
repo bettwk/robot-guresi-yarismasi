@@ -1,0 +1,7 @@
+Bu klasordeki kamera ve resmi kosul maclari HATALI kodla oynandi ve sonuclarda kullanilmadi.
+Her seri bir hatayi ortaya cikardi (README Bolum 7):
+  1217_1829 (KAMERA/RESMI): supervisor olmayan robotta gecersiz getSelf() dugumu -> robot 0.01. sn'de kendini yere atiyor
+  1217_1910: modelin ikinci is parcacigindan yuklenmesi kontrolcuyu kilitliyor; ivme ortalamasi cok kisa
+  1217_1929: 0.1 sn'lik ivme ortalamasi yuruyus salinimini 'yan dusme' saniyor
+1217_1829 serisinin KONUM maclari gecerlidir ve ust klasorde duruyor.
+Gecerli kamera ve resmi kosul serisi: 1217_1940.

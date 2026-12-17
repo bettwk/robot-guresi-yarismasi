@@ -1,0 +1,31 @@
+HAZIR RAKIPLERE KARSI (biz kirmizi, LLM)  seri: 1217_1829 + 1217_1940
+
+beyin mod     rakip    mac   kazandik                      sn    dus    kalk   kalk_sn   arama   llm_onbellek
+-------------------------------------------------------------------------------------------------------------
+LLM   KONUM   alice      2   2/2  (nakavt 2, alan 0)      24      2     0/2       -      0%   %10
+LLM   KONUM   bob        2   2/2  (nakavt 2, alan 0)      23      2     2/2     7.9      0%   %6
+LLM   KONUM   charlie    2   1/2  (nakavt 1, alan 0)      17      2     1/2     5.3      0%   %13
+LLM   KONUM   david      2   0/2  (nakavt 0, alan 0)      26      4     2/4     5.3      0%   %14
+LLM   KONUM   eve        2   2/2  (nakavt 2, alan 0)      20      1     1/1     5.3      0%   %10
+LLM   KONUM   fatima     2   1/2  (nakavt 1, alan 0)      78      7     6/7     8.7      0%   %26
+LLM   KAMERA  alice      1   0/1  (nakavt 0, alan 0)      20      1     0/1       -      0%   -
+LLM   KAMERA  bob        1   1/1  (nakavt 1, alan 0)      21      1     1/1     5.3      2%   %16
+LLM   KAMERA  charlie    1   1/1  (nakavt 1, alan 0)      20      2     1/2     5.3      0%   %33
+LLM   KAMERA  david      1   1/1  (nakavt 1, alan 0)      41      2     1/2    15.8      1%   %35
+LLM   KAMERA  eve        1   1/1  (nakavt 1, alan 0)      22      1     1/1     5.3      5%   %48
+LLM   KAMERA  fatima     1   1/1  (nakavt 1, alan 0)      37      2     1/2     5.3      4%   %29
+LLM   RESMI   alice      1   1/1  (nakavt 1, alan 0)      31      2     1/2     5.4      0%   %50
+LLM   RESMI   bob        1   1/1  (nakavt 1, alan 0)      36      2     2/2     5.3      7%   %55
+LLM   RESMI   charlie    1   1/1  (nakavt 1, alan 0)      25      1     1/1     5.3     16%   %48
+LLM   RESMI   david      1   0/1  (nakavt 0, alan 0)      43      2     1/2     5.3      8%   %54
+LLM   RESMI   eve        1   1/1  (nakavt 1, alan 0)      38      2     1/2     5.3      0%   %48
+LLM   RESMI   fatima     1   1/1  (nakavt 1, alan 0)      48      3     3/3     7.5      3%   %50
+
+LLM   KONUM  toplam: 8/12 mac kazanildi
+LLM   KAMERA toplam: 5/6 mac kazanildi
+LLM   RESMI  toplam: 5/6 mac kazanildi
+
+sn          : ortalama mac suresi
+dus / kalk  : bizim robotun dusme sayisi / kendi basina kalktigi dusme
+arama       : rakibi goremeyip aradigi surenin orani
+llm_onbellek: LLM kararlarinin onbellekten (yeniden hesaplamadan) gelen orani

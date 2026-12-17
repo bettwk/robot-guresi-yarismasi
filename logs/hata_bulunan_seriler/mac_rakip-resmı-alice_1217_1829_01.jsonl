@@ -1,0 +1,24 @@
+{"olay": "hakem_basla", "baslangic_kaymasi": {"WRESTLER_RED": [0.047, -0.014, -7.1], "WRESTLER_BLUE": [0.048, -0.047, -1.4]}, "rakip": "rakip_alice", "mod": "RESMI", "kayit": null, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 0.0, "kirmizi": [-0.833, -0.014, 0.563], "mavi": [0.929, -0.046, 0.563], "ko": [0, 0], "coverage": [0.0, 0.0], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"mod": "KAMERA", "tarz": "saldirgan", "beyin": "LLM yukleniyor", "senkron": false, "olay": "basla", "robot": "participant", "t": 0.69, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"tip": "side_left", "taktik": "charge", "adim": null, "donus": 0.0, "rakip_aci": null, "rakip_mesafe": null, "olay": "dusme", "robot": "participant", "t": 0.71, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 1.0, "kirmizi": [-0.832, -0.014, 0.564], "mavi": [0.929, -0.048, 0.564], "ko": [0, 0], "coverage": [0.0, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"yontem": "kalkma_hareketi", "tip": "side_left", "ivme": [-0.0, 0.0, -9.9], "govde": [NaN, NaN, NaN], "olay": "kalkma_denemesi", "robot": "participant", "t": 1.73, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 2.0, "kirmizi": [-0.833, -0.013, 0.564], "mavi": [0.929, -0.048, 0.564], "ko": [0, 0], "coverage": [0.003, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 3.0, "kirmizi": [-0.833, -0.014, 0.564], "mavi": [0.929, -0.048, 0.564], "ko": [0, 0], "coverage": [0.003, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"yontem": "kalkma_hareketi", "tip": "side_left", "ivme": [0.0, 0.0, -9.8], "govde": [NaN, NaN, NaN], "olay": "kalkma_denemesi", "robot": "participant", "t": 3.97, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 4.0, "kirmizi": [-0.815, -0.013, 0.568], "mavi": [0.929, -0.048, 0.564], "ko": [0, 0], "coverage": [0.018, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 5.0, "kirmizi": [-0.316, -0.078, 0.109], "mavi": [0.929, -0.048, 0.564], "ko": [660, 0], "coverage": [0.524, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 6.0, "kirmizi": [-0.42, -0.051, 0.313], "mavi": [0.929, -0.048, 0.564], "ko": [1660, 0], "coverage": [0.53, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 7.0, "kirmizi": [-0.543, -0.065, 0.373], "mavi": [0.929, -0.048, 0.564], "ko": [2660, 0], "coverage": [0.53, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 8.0, "kirmizi": [-0.296, -0.118, 0.317], "mavi": [0.929, -0.048, 0.564], "ko": [3660, 0], "coverage": [0.555, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 9.0, "kirmizi": [-0.316, -0.079, 0.312], "mavi": [0.929, -0.048, 0.564], "ko": [4660, 0], "coverage": [0.601, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"yontem": "kalkma_hareketi", "tip": "side_left", "ivme": [-9.2, 0.0, -3.6], "govde": [NaN, NaN, NaN], "olay": "kalkma_denemesi", "robot": "participant", "t": 9.23, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 10.0, "kirmizi": [-0.298, -0.144, 0.152], "mavi": [0.929, -0.048, 0.564], "ko": [5660, 0], "coverage": [0.601, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 11.0, "kirmizi": [-0.298, -0.144, 0.152], "mavi": [0.929, -0.048, 0.564], "ko": [6660, 0], "coverage": [0.601, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"yontem": "kalkma_hareketi", "tip": "side_left", "ivme": [-9.6, 1.5, 0.2], "govde": [NaN, NaN, NaN], "olay": "kalkma_denemesi", "robot": "participant", "t": 11.44, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 12.0, "kirmizi": [-0.222, -0.044, 0.1], "mavi": [0.929, -0.048, 0.564], "ko": [7660, 0], "coverage": [0.627, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 13.0, "kirmizi": [-0.222, -0.044, 0.1], "mavi": [0.929, -0.048, 0.564], "ko": [8660, 0], "coverage": [0.627, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"yontem": "kalkma_hareketi", "tip": "side_left", "ivme": [-9.7, -0.0, 1.5], "govde": [NaN, NaN, NaN], "olay": "kalkma_denemesi", "robot": "participant", "t": 13.7, "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "durum", "t": 14.0, "kirmizi": [-0.222, -0.044, 0.1], "mavi": [0.929, -0.048, 0.564], "ko": [9660, 0], "coverage": [0.627, 0.005], "mac": "rakip-resmı-alice_1217_1829_01"}
+{"olay": "sonuc", "kazanan": "mavi", "neden": "nakavt", "sure_sn": 14.3, "coverage": [0.627, 0.005], "en_uzun_yerde_kalma_sn": [10.0, 0.0], "ring_disi_sn": [0.0, 0.0], "mac": "rakip-resmı-alice_1217_1829_01"}

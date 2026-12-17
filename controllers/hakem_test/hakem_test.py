@@ -12,6 +12,7 @@ Ortam degiskenleri (test_araclari/*.ps1 ayarlar):
   MAC_ID     : kayit dosyasinin adi (logs/mac_<MAC_ID>.jsonl)
   RAKIP      : mavi robotun kontrolcusu (orn. rakip_fatima), sadece kayda yazilir
   TEST_MODU  : kirmizinin algilama modu (KONUM / KAMERA), sadece kayda yazilir
+  TOHUM      : doluysa baslangic kaymasi MAC_ID yerine bununla uretilir (ayni maci baska ayarla tekrar oynamak icin)
   KAYIT      : doluysa maci tarayicida izlenebilir 3B animasyon olarak docs/<KAYIT>.html dosyasina kaydeder
 
 Testlerin istatistiksel olarak anlamli olmasi icin (fizik motoru deterministik oldugundan ayni
@@ -43,7 +44,7 @@ def kaydet(veri):
 class HakemTest(Supervisor):
     def run(self):
         ts = int(self.getBasicTimeStep())
-        rng = random.Random(MAC_ID)
+        rng = random.Random(os.environ.get('TOHUM') or MAC_ID)   # TOHUM: ayni baslangici baska seride tekrarla
         kayma = {}
         for d in ('WRESTLER_RED', 'WRESTLER_BLUE'):
             robot = self.getFromDef(d)
@@ -72,7 +73,8 @@ class HakemTest(Supervisor):
                 print('Animasyon kaydi baslatilamadi:', kayit_yolu)
                 kayit_yolu = None
         kaydet({'olay': 'hakem_basla', 'baslangic_kaymasi': kayma, 'rakip': os.environ.get('RAKIP', 'opponent'),
-                'mod': os.environ.get('TEST_MODU', ''), 'kayit': kayit_yolu})
+                'mod': os.environ.get('TEST_MODU', ''), 'kayit': kayit_yolu,
+                'tohum': os.environ.get('TOHUM') or MAC_ID})
         while True:
             for i in range(2):
                 p = kafa[i].getPosition()

@@ -18,6 +18,20 @@ def oku(yol):
     return [json.loads(s) for s in open(yol, encoding='utf-8') if s.strip()]
 
 
+def beyin_of(yol):
+    for o in oku(yol):
+        if o.get('olay') == 'basla' and o.get('robot') == 'participant':
+            return 'KURAL' if o.get('beyin') == 'KURAL' else 'LLM'
+    return 'LLM'
+
+
+def tohum_of(olaylar, yol):
+    for o in olaylar:
+        if o.get('olay') == 'hakem_basla':
+            return o.get('tohum') or o.get('mac') or os.path.basename(yol)[4:-6]
+    return os.path.basename(yol)[4:-6]
+
+
 def main():
     damgalar = sys.argv[1:]
     damga = ' + '.join(damgalar)
@@ -27,11 +41,12 @@ def main():
         for yol in sorted(glob.glob(os.path.join(KLASOR, desen))):
             ad = os.path.basename(yol)[len('mac_rakip-'):]          # konum-fatima_1217_1900_01.jsonl
             mod, rakip = ad.split('_')[0].split('-', 1)
-            gruplar[(mod.replace('\u0131', 'i').upper(), rakip)].append(yol)
+            gruplar[(beyin_of(yol), mod.replace('\u0131', 'i').upper(), rakip)].append(yol)
 
     satirlar = []
     toplam = collections.Counter()
-    for (mod, rakip), dosyalar in sorted(gruplar.items(), key=lambda x: (['KONUM', 'KAMERA', 'RESMI'].index(x[0][0]) if x[0][0] in ('KONUM', 'KAMERA', 'RESMI') else 9, SIRA.index(x[0][1]) if x[0][1] in SIRA else 99)):
+    maclar = {}                     # (beyin, tohum) -> sonuc  (LLM / KURAL karsilastirmasi icin)
+    for (beyin, mod, rakip), dosyalar in sorted(gruplar.items(), key=lambda x: (x[0][0] != 'LLM', ['KONUM', 'KAMERA', 'RESMI'].index(x[0][1]) if x[0][1] in ('KONUM', 'KAMERA', 'RESMI') else 9, SIRA.index(x[0][2]) if x[0][2] in SIRA else 99)):
         mac = kazandi = nakavt = alan = 0
         sureler, dusme, kalkti, kalkma_sn = [], 0, 0, []
         arama_sn = toplam_sn = 0.0
@@ -42,6 +57,7 @@ def main():
             if not sonuc:
                 continue
             s = sonuc[-1]
+            maclar[(beyin, tohum_of(olaylar, yol))] = (mod, rakip, s)
             mac += 1
             sureler.append(s['sure_sn'])
             if s['kazanan'] == 'kirmizi':
@@ -71,21 +87,38 @@ def main():
                 llm_onbellek += ozetler[-1]['llm_onbellek']
         if not mac:
             continue
-        toplam[mod, 'mac'] += mac
-        toplam[mod, 'kazandi'] += kazandi
-        satirlar.append('%-7s %-8s %3d   %d/%d  (nakavt %d, alan %d)   %5.0f   %4d   %5s   %5s   %4.0f%%   %s' % (
-            mod, rakip, mac, kazandi, mac, nakavt, alan, sum(sureler) / mac, dusme,
+        toplam[beyin, mod, 'mac'] += mac
+        toplam[beyin, mod, 'kazandi'] += kazandi
+        satirlar.append('%-5s %-7s %-8s %3d   %d/%d  (nakavt %d, alan %d)   %5.0f   %4d   %5s   %5s   %4.0f%%   %s' % (
+            beyin, mod, rakip, mac, kazandi, mac, nakavt, alan, sum(sureler) / mac, dusme,
             '%d/%d' % (kalkti, dusme), '%.1f' % (sum(kalkma_sn) / len(kalkma_sn)) if kalkma_sn else '-',
             100 * arama_sn / toplam_sn if toplam_sn else 0,
             '%%%d' % round(100 * llm_onbellek / (llm_onbellek + llm_hesap)) if llm_hesap + llm_onbellek else '-'))
 
-    baslik = '%-7s %-8s %3s   %-26s %5s   %4s   %5s   %5s   %5s   %s' % (
-        'mod', 'rakip', 'mac', 'kazandik', 'sn', 'dus', 'kalk', 'kalk_sn', 'arama', 'llm_onbellek')
+    baslik = '%-5s %-7s %-8s %3s   %-26s %5s   %4s   %5s   %5s   %5s   %s' % (
+        'beyin', 'mod', 'rakip', 'mac', 'kazandik', 'sn', 'dus', 'kalk', 'kalk_sn', 'arama', 'llm_onbellek')
     cikti = ['HAZIR RAKIPLERE KARSI (biz kirmizi, LLM)' + ('  seri: ' + damga if damga else ''), '',
              baslik, '-' * len(baslik)] + satirlar + ['']
-    for mod in ('KONUM', 'KAMERA', 'RESMI'):
-        if toplam[mod, 'mac']:
-            cikti.append('%s toplam: %d/%d mac kazanildi' % (mod, toplam[mod, 'kazandi'], toplam[mod, 'mac']))
+    for beyin in ('LLM', 'KURAL'):
+        for mod in ('KONUM', 'KAMERA', 'RESMI'):
+            if toplam[beyin, mod, 'mac']:
+                cikti.append('%-5s %-6s toplam: %d/%d mac kazanildi' % (beyin, mod, toplam[beyin, mod, 'kazandi'],
+                                                                       toplam[beyin, mod, 'mac']))
+    # Ayni baslangicla (ayni tohum) oynanan LLM / KURAL maclarini yan yana koy
+    ciftler = sorted(t for (b, t) in maclar if b == 'LLM' and ('KURAL', t) in maclar)
+    if ciftler:
+        cikti += ['', 'AYNI BASLANGICLA LLM ve KURAL (kirmizinin beyni disinda her sey ayni):',
+                  '%-40s %-22s %-22s %s' % ('mac (tohum)', 'LLM', 'KURAL', 'birebir ayni mi')]
+        ayni = 0
+        for t in ciftler:
+            mod, rakip, a = maclar['LLM', t]
+            b = maclar['KURAL', t][2]
+            esit = (a['kazanan'], a['sure_sn'], a['coverage']) == (b['kazanan'], b['sure_sn'], b['coverage'])
+            ayni += esit
+            cikti.append('%-40s %-22s %-22s %s' % (t, '%s %s %.1fsn' % (a['kazanan'], a['neden'], a['sure_sn']),
+                                                   '%s %s %.1fsn' % (b['kazanan'], b['neden'], b['sure_sn']),
+                                                   'EVET' if esit else 'hayir'))
+        cikti.append('%d/%d mac birebir ayni (kazanan, sure ve alan puani)' % (ayni, len(ciftler)))
     cikti += ['',
               'sn          : ortalama mac suresi',
               'dus / kalk  : bizim robotun dusme sayisi / kendi basina kalktigi dusme',

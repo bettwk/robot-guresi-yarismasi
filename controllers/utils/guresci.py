@@ -115,6 +115,8 @@ class Guresci(Supervisor):
         self.llm_is = None                         # arka planda dusunulen durum: (cumle, gelecek)
         self.beyin_yukleniyor = False
         self.llm_hazir_bildir = False
+        if os.environ.get('GURES_BEYIN', '').upper() == 'KURAL':
+            llm_kullan = False           # karsilastirma testi: ayni maclar LLM'siz (LLM_KULLAN=False ile ayni)
         if llm_kullan:
             # Rakip testi olcumu: modeli ikinci bir is parcacigindan yuklemek (torch import) Windows'ta
             # kontrolcuyu 6 macin 5'inde kilitledi. Model her zaman ana akista, mac basinda yuklenir.
